@@ -13,4 +13,60 @@ public class DockOperation {
     private InspectionOperation inspectionOperation;
     private BunkerOperation bunkerOperation;
 
+    public DockOperation(int dockOperationId, LocalDateTime arrivalTime, LocalDateTime departureTime, Status status, InspectionOperation inspectionOperation, BunkerOperation bunkerOperation) {
+        this.dockOperationId = dockOperationId;
+        this.arrivalTime = arrivalTime;
+        this.departureTime = departureTime;
+        this.status = status;
+        this.inspectionOperation = inspectionOperation;
+        this.bunkerOperation = bunkerOperation;
+    }
+
+    public int getDockOperationId() {
+        return dockOperationId;
+    }
+
+    public void setDockOperationId(int dockOperationId) {
+        this.dockOperationId = dockOperationId;
+    }
+
+    public LocalDateTime getArrivalTime() {
+        return arrivalTime;
+    }
+
+    public void setArrivalTime(LocalDateTime arrivalTime) {
+        this.arrivalTime = arrivalTime;
+    }
+
+    public LocalDateTime getDepartureTime() {
+        return departureTime;
+    }
+
+    public void setDepartureTime(LocalDateTime departureTime) {
+        this.departureTime = departureTime;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public InspectionOperation getInspectionOperation() {
+        return inspectionOperation;
+    }
+
+    public void setInspectionOperation(InspectionOperation inspectionOperation) {
+        this.inspectionOperation = inspectionOperation;
+    }
+
+    public BunkerOperation getBunkerOperation() {
+        return bunkerOperation;
+    }
+
+    public void setBunkerOperation(BunkerOperation bunkerOperation) {
+        this.bunkerOperation = bunkerOperation;
+    }
 }

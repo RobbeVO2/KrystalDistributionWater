@@ -10,6 +10,36 @@ public class Material {
     private double storagePrice; // per ton per dag per dollar
     private double sellingPrice; // per ton per dollar
 
+    public Material(UUID materialId, String description, String materialType, double storagePrice, double sellingPrice) {
+        this.materialId = materialId;
+        this.description = description;
+        this.materialType = materialType;
+        this.storagePrice = storagePrice;
+        this.sellingPrice = sellingPrice;
+    }
+
+    public UUID getMaterialId() {
+        return materialId;
+    }
+
+
+    public String getDescription() {
+        return description;
+    }
+
+
+    public String getMaterialType() {
+        return materialType;
+    }
+
+    public double getStoragePrice() {
+        return storagePrice;
+    }
+
+
+    public double getSellingPrice() {
+        return sellingPrice;
+    }
 
 
 }
