@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Ship and PO</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Add New Ship</h1>
+    <form action="/ships/add" method="POST">
+        <div class="form-group">
+            <label for="shipNumber">Ship Number:</label>
+            <input type="text" class="form-control" id="shipNumber" name="shipNumber" required>
+        </div>
+        <div class="form-group">
+            <label for="purchaseOrder">Purchase Order:</label>
+            <input type="text" class="form-control" id="purchaseOrder" name="purchaseOrder" required>
+        </div>
+        <div class="form-group">
+            <label for="dockOperation">Dock Operation:</label>
+            <input type="text" class="form-control" id="dockOperation" name="dockOperation" required>
+        </div>
+        <button type="submit" class="btn btn-success">Add Ship</button>
+    </form>
+</div>
+</body>
+</html>

@@ -5,7 +5,7 @@ import java.time.LocalTime;
 
 public class DockOperation {
 
-    private int dockOperationId;
+    private long dockOperationId;
     private LocalDateTime arrivalTime;
     private LocalDateTime departureTime;
     private Status status;
@@ -13,7 +13,7 @@ public class DockOperation {
     private InspectionOperation inspectionOperation;
     private BunkerOperation bunkerOperation;
 
-    public DockOperation(int dockOperationId, LocalDateTime arrivalTime, LocalDateTime departureTime, Status status, InspectionOperation inspectionOperation, BunkerOperation bunkerOperation) {
+    public DockOperation(long dockOperationId, LocalDateTime arrivalTime, LocalDateTime departureTime, Status status, InspectionOperation inspectionOperation, BunkerOperation bunkerOperation) {
         this.dockOperationId = dockOperationId;
         this.arrivalTime = arrivalTime;
         this.departureTime = departureTime;
@@ -22,7 +22,7 @@ public class DockOperation {
         this.bunkerOperation = bunkerOperation;
     }
 
-    public int getDockOperationId() {
+    public long getDockOperationId() {
         return dockOperationId;
     }
 

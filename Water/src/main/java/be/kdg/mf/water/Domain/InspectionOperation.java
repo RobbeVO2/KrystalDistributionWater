@@ -4,17 +4,17 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 public class InspectionOperation {
-    private int inspectionOperationId;
+    private long inspectionOperationId;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
-    public InspectionOperation(int inspectionOperationId, LocalDateTime startTime, LocalDateTime endTime) {
+    public InspectionOperation(long inspectionOperationId, LocalDateTime startTime, LocalDateTime endTime) {
         this.inspectionOperationId = inspectionOperationId;
         this.startTime = startTime;
         this.endTime = endTime;
     }
 
-    public int getInspectionOperationId() {
+    public long getInspectionOperationId() {
         return inspectionOperationId;
     }
 

@@ -1,17 +1,17 @@
 package be.kdg.mf.water.Domain;
 
 public class OrderLine {
-    private int lineNumber;
+    private long lineNumber;
     private double quantity;
     private Material material;
 
-    public OrderLine(int lineNumber, double quantity, Material material) {
+    public OrderLine(long lineNumber, double quantity, Material material) {
         this.lineNumber = lineNumber;
         this.quantity = quantity;
         this.material = material;
     }
 
-    public int getLineNumber() {
+    public long getLineNumber() {
         return lineNumber;
     }
 

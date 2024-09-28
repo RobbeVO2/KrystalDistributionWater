@@ -5,11 +5,11 @@ import java.time.LocalTime;
 public class BunkerOperation {
 
     // er mogen maar 6 bunker operaties gedaan worden per dag
-    private int bunkerOperationId;
+    private long bunkerOperationId;
     private LocalTime startTime;
     private LocalTime EndTime;
 
-    public BunkerOperation(int bunkerOperationId, LocalTime startTime, LocalTime endTime) {
+    public BunkerOperation(long bunkerOperationId, LocalTime startTime, LocalTime endTime) {
         this.bunkerOperationId = bunkerOperationId;
         this.startTime = startTime;
         EndTime = endTime;
@@ -17,7 +17,7 @@ public class BunkerOperation {
 
 
 
-    public int getBunkerOperationId() {
+    public long getBunkerOperationId() {
         return bunkerOperationId;
     }
 

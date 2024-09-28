@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Ships</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>All our current ships</h1>
+    <table class="table">
+        <tr>
+            <th>ShipNumber</th>
+            <th>Purchase Order</th>
+            <th>Dock Operation</th>
+        </tr>
+        <tr th:each="ship:${shipsData}">
+            <td th:text="${ship.shipNumber}"></td>
+            <td th:text="${ship.purchaseOrder}"></td>
+            <td th:text="${ship.dockOperation}"></td>
+        </tr>
+    </table>
+
+    <a href="/registerShip" class="btn btn-primary">Add New Ship</a>
+</div>
+</body>
+</html>
