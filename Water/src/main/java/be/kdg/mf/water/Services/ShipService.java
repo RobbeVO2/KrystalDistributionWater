@@ -25,4 +25,8 @@ public class ShipService {
     public Optional<Ship> getShipWithDetails(String shipNumber) {
         return Optional.ofNullable(shipRepository.findShipWithPurchaseOrderAndDockOperation(shipNumber).orElse(null));
     }
+
+    public void addShip(Ship ship) {
+        shipRepository.save(ship);
+    }
 }
