@@ -1,16 +1,23 @@
 package be.kdg.mf.water.Domain;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+@Entity
 public class DockOperation {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long dockOperationId;
     private LocalDateTime arrivalTime;
     private LocalDateTime departureTime;
     private Status status;
 
+    @OneToOne
     private InspectionOperation inspectionOperation;
+    @OneToOne
     private BunkerOperation bunkerOperation;
 
     public DockOperation(long dockOperationId, LocalDateTime arrivalTime, LocalDateTime departureTime, Status status, InspectionOperation inspectionOperation, BunkerOperation bunkerOperation) {
@@ -20,6 +27,10 @@ public class DockOperation {
         this.status = status;
         this.inspectionOperation = inspectionOperation;
         this.bunkerOperation = bunkerOperation;
+    }
+
+    public DockOperation() {
+
     }
 
     public long getDockOperationId() {

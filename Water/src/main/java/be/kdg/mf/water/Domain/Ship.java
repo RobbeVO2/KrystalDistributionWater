@@ -1,11 +1,18 @@
 package be.kdg.mf.water.Domain;
 
+import jakarta.persistence.*;
+
 import java.util.ArrayList;
 
+@Entity
 public class Ship {
 
+    @Id
     private String shipNumber;
+
+    @OneToMany(orphanRemoval = true)
     private ArrayList<PurchaseOrder> purchaseOrder;
+    @OneToOne
     private DockOperation dockOperation;
 
 
@@ -13,6 +20,10 @@ public class Ship {
         this.shipNumber = shipNumber;
         this.purchaseOrder = purchaseOrder;
         this.dockOperation = dockOperation;
+    }
+
+    public Ship() {
+
     }
 
     public String getShipNumber() {

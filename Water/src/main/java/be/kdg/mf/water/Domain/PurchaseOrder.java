@@ -1,16 +1,27 @@
 package be.kdg.mf.water.Domain;
 
+import jakarta.persistence.*;
+
 import java.util.ArrayList;
 import java.util.UUID;
 
+@Entity
 public class PurchaseOrder {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID referenceUUID;
     private String poNr;
     private String vesselNr;
+    @OneToOne
     private CustomerParty customerParty;
 
+    @OneToMany
     private ArrayList<OrderLine> orderLines;
+
+    public PurchaseOrder() {
+
+    }
 
 
     public double CalculateTotalPrice() {

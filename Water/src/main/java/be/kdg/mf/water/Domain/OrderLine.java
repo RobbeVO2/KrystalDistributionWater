@@ -1,8 +1,16 @@
 package be.kdg.mf.water.Domain;
 
+import jakarta.persistence.*;
+
+@Entity
 public class OrderLine {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long lineNumber;
     private double quantity;
+
+    @OneToOne
     private Material material;
 
     public OrderLine(long lineNumber, double quantity, Material material) {

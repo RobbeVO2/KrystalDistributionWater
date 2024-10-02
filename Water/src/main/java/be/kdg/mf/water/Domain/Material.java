@@ -1,16 +1,24 @@
 package be.kdg.mf.water.Domain;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 import java.util.UUID;
 
+@Entity
 public class Material {
 
-    private UUID materialId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long materialId;
     private String description;
     private String materialType;
     private double storagePrice; // per ton per dag per dollar
     private double sellingPrice; // per ton per dollar
 
-    public Material(UUID materialId, String description, String materialType, double storagePrice, double sellingPrice) {
+    public Material(long materialId, String description, String materialType, double storagePrice, double sellingPrice) {
         this.materialId = materialId;
         this.description = description;
         this.materialType = materialType;
@@ -18,7 +26,11 @@ public class Material {
         this.sellingPrice = sellingPrice;
     }
 
-    public UUID getMaterialId() {
+    public Material() {
+
+    }
+
+    public long getMaterialId() {
         return materialId;
     }
 

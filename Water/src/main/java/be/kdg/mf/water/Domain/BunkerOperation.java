@@ -1,10 +1,18 @@
 package be.kdg.mf.water.Domain;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 import java.time.LocalTime;
 
+@Entity
 public class BunkerOperation {
 
     // er mogen maar 6 bunker operaties gedaan worden per dag
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long bunkerOperationId;
     private LocalTime startTime;
     private LocalTime EndTime;
@@ -13,6 +21,10 @@ public class BunkerOperation {
         this.bunkerOperationId = bunkerOperationId;
         this.startTime = startTime;
         EndTime = endTime;
+    }
+
+    public BunkerOperation() {
+
     }
 
 

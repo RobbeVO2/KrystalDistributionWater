@@ -1,21 +1,31 @@
 package be.kdg.mf.water.Domain;
 
+import jakarta.persistence.*;
+
 import java.util.ArrayList;
 import java.util.UUID;
 
+@Entity
 public class CustomerParty {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID customerId;
     private String name;
     private String address;
 
-    private ArrayList<PurchaseOrder> purchaseOrder;
+    @OneToMany(orphanRemoval = true)
+    private ArrayList<PurchaseOrder> purchaseOrders;
 
-    public CustomerParty(UUID customerId, String name, String address, ArrayList<PurchaseOrder> purchaseOrder) {
+    public CustomerParty(UUID customerId, String name, String address, ArrayList<PurchaseOrder> purchaseOrders) {
         this.customerId = customerId;
         this.name = name;
         this.address = address;
-        this.purchaseOrder = purchaseOrder;
+        this.purchaseOrders = purchaseOrders;
+    }
+
+    public CustomerParty() {
+
     }
 
     public UUID getCustomerId() {
@@ -43,10 +53,10 @@ public class CustomerParty {
     }
 
     public ArrayList<PurchaseOrder> getPurchaseOrder() {
-        return purchaseOrder;
+        return purchaseOrders;
     }
 
-    public void setPurchaseOrder(ArrayList<PurchaseOrder> purchaseOrder) {
-        this.purchaseOrder = purchaseOrder;
+    public void setPurchaseOrder(ArrayList<PurchaseOrder> purchaseOrders) {
+        this.purchaseOrders = purchaseOrders;
     }
 }
