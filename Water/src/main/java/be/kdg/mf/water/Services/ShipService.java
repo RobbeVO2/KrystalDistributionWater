@@ -1,26 +1,28 @@
 package be.kdg.mf.water.Services;
 
 import be.kdg.mf.water.Domain.Ship;
+import be.kdg.mf.water.Repository.ShipRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
 public class ShipService {
 
-    private static final Map<String, Ship> ships = Map.of(
-            "SS Tipton", new Ship("2020", null, null),
-            "The Americas", new Ship("2021", null, null),
-            "WorldWide", new Ship("2022", null, null)
-    );
+    private ShipRepository shipRepository;
 
-    public Optional<Ship> getShip(String shipNumber) {
-        return Optional.ofNullable(ships.get(shipNumber));
+    public ShipService(ShipRepository shipRepository) {
+        this.shipRepository = shipRepository;
     }
 
-    public Collection<Ship> getAllShips() {
-        return ships.values();
+
+    public List<Ship> getAllShips() {
+        return shipRepository.findAll();
+    }
+
+    public Optional<Ship> getShipWithDetails(String shipNumber) {
+        return Optional.ofNullable(shipRepository.findShipWithPurchaseOrderAndDockOperation(shipNumber).orElse(null));
     }
 }

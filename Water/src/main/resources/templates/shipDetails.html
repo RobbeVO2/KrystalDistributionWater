@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ship Details</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Ship Details</h1>
+    <p>Ship Number: <span th:text="${ship.shipNumber}"></span></p>
+    <h2>Purchase Orders</h2>
+    <ul>
+        <li th:each="purchaseOrder : ${ship.getPurchaseOrders()}">
+            <span th:text="${purchaseOrder.getReferenceUUID()}"></span>
+        </li>
+    </ul>
+    <h2>Dock Operations</h2>
+    <ul>
+        <li th:each="dockOperation : ${ship.getDockOperations()}">
+            <p>Status: <span th:text="${dockOperation.status}"></span></p>
+            <p>Arrival Time: <span th:text="${dockOperation.arrivalTime}"></span></p>
+            <p>Departure Time: <span th:text="${dockOperation.departureTime}"></span></p>
+        </li>
+    </ul>
+
+    <a href="/ships" class="btn btn-primary">Back to Ships</a>
+</div>
+
+</body>
+</html>

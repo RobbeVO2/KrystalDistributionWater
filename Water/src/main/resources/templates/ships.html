@@ -12,18 +12,20 @@
     <h1>All our current ships</h1>
     <table class="table">
         <tr>
-            <th>ShipNumber</th>
-            <th>Purchase Order</th>
-            <th>Dock Operation</th>
+            <th>Ship Number</th>
+            <th>Ship Details</th>
         </tr>
         <tr th:each="ship:${shipsData}">
             <td th:text="${ship.shipNumber}"></td>
-            <td th:text="${ship.purchaseOrder}"></td>
-            <td th:text="${ship.dockOperation}"></td>
+            <td>
+                <a th:href="@{/ships/{shipNumber}(shipNumber=${ship.shipNumber})}" class="btn btn-primary">
+                    View Details
+                </a>
+            </td>
         </tr>
     </table>
 
-    <a href="/registerShip" class="btn btn-primary">Add New Ship</a>
+    <a href="/registerShip" class="btn btn-success">Add New Ship</a>
 </div>
 </body>
 </html>

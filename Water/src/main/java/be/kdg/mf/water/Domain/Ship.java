@@ -3,6 +3,9 @@ package be.kdg.mf.water.Domain;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 @Entity
 public class Ship {
@@ -11,20 +14,22 @@ public class Ship {
     private String shipNumber;
 
     @OneToMany(orphanRemoval = true)
-    private ArrayList<PurchaseOrder> purchaseOrder;
-    @OneToOne
-    private DockOperation dockOperation;
+    private Set<PurchaseOrder> purchaseOrders = new HashSet<>();
+    @OneToMany(orphanRemoval = true)
+    private Set<DockOperation> dockOperations;
 
 
-    public Ship(String shipNumber, ArrayList<PurchaseOrder> purchaseOrder, DockOperation dockOperation) {
+    public Ship(String shipNumber, HashSet<PurchaseOrder> purchaseOrders, HashSet<DockOperation> dockOperations) {
         this.shipNumber = shipNumber;
-        this.purchaseOrder = purchaseOrder;
-        this.dockOperation = dockOperation;
+        this.purchaseOrders = purchaseOrders;
+        this.dockOperations = dockOperations;
     }
 
     public Ship() {
 
     }
+
+
 
     public String getShipNumber() {
         return shipNumber;
@@ -34,19 +39,19 @@ public class Ship {
         this.shipNumber = shipNumber;
     }
 
-    public ArrayList<PurchaseOrder> getPurchaseOrder() {
-        return purchaseOrder;
+    public Set<PurchaseOrder> getPurchaseOrders() {
+        return purchaseOrders;
     }
 
-    public void setPurchaseOrder(ArrayList<PurchaseOrder> purchaseOrder) {
-        this.purchaseOrder = purchaseOrder;
+    public void setPurchaseOrders(HashSet<PurchaseOrder> purchaseOrder) {
+        this.purchaseOrders = purchaseOrder;
     }
 
-    public DockOperation getDockOperation() {
-        return dockOperation;
+    public Set<DockOperation> getDockOperations() {
+        return dockOperations;
     }
 
-    public void setDockOperation(DockOperation dockOperation) {
-        this.dockOperation = dockOperation;
+    public void setDockOperations(Set<DockOperation> dockOperation) {
+        this.dockOperations = dockOperation;
     }
 }

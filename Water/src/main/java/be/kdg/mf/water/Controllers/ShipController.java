@@ -1,9 +1,14 @@
 package be.kdg.mf.water.Controllers;
 
+import be.kdg.mf.water.Domain.Ship;
 import be.kdg.mf.water.Services.ShipService;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.servlet.ModelAndView;
+
+import java.util.Optional;
 
 @Controller
 public class ShipController {
@@ -21,6 +26,22 @@ public class ShipController {
         modelAndView.addObject("shipsData", shipService.getAllShips());
         return modelAndView;
     }
+
+    @GetMapping("/ships/{shipNumber}")
+    public String getShipDetails(@PathVariable String shipNumber, Model model) {
+        Optional<Ship> shipOptional = shipService.getShipWithDetails(shipNumber);
+        if (shipOptional.isPresent()) {
+            model.addAttribute("ship", shipOptional.get());
+        } else {
+            // handle ship not found
+            return "errorPage";
+        }
+        return "shipDetails";
+    }
+
+
+
+
 
     @GetMapping("/registerShip")
     public String registerShip() {

@@ -3,6 +3,7 @@ package be.kdg.mf.water.Domain;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -15,7 +16,7 @@ public class CustomerParty {
     private String address;
 
     @OneToMany(orphanRemoval = true)
-    private ArrayList<PurchaseOrder> purchaseOrders;
+    private List<PurchaseOrder> purchaseOrders = new ArrayList<>();
 
     public CustomerParty(UUID customerId, String name, String address, ArrayList<PurchaseOrder> purchaseOrders) {
         this.customerId = customerId;
@@ -52,7 +53,7 @@ public class CustomerParty {
         this.address = address;
     }
 
-    public ArrayList<PurchaseOrder> getPurchaseOrder() {
+    public List<PurchaseOrder> getPurchaseOrder() {
         return purchaseOrders;
     }
 

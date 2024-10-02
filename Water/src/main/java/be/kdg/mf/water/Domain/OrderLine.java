@@ -19,6 +19,10 @@ public class OrderLine {
         this.material = material;
     }
 
+    public OrderLine() {
+
+    }
+
     public long getLineNumber() {
         return lineNumber;
     }
