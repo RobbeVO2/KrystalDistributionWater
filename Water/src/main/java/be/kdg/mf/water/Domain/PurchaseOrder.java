@@ -17,6 +17,9 @@ public class PurchaseOrder {
     @OneToOne
     private CustomerParty customerParty;
 
+    @OneToOne
+    private SellerParty sellerParty;
+
     @OneToMany
     private List<OrderLine> orderLines = new ArrayList<>();
 
