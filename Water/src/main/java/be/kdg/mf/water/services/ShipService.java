@@ -1,10 +1,9 @@
-package be.kdg.mf.water.Services;
+package be.kdg.mf.water.services;
 
-import be.kdg.mf.water.Domain.Ship;
-import be.kdg.mf.water.Repository.ShipRepository;
+import be.kdg.mf.water.domain.Ship;
+import be.kdg.mf.water.repositorys.ShipRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 

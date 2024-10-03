@@ -1,11 +1,9 @@
-package be.kdg.mf.water.Domain;
+package be.kdg.mf.water.domain;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-
-import java.util.UUID;
 
 @Entity
 public class Material {

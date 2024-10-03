@@ -1,4 +1,4 @@
-package be.kdg.mf.water.Domain;
+package be.kdg.mf.water.domain;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -6,7 +6,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 @Entity
 public class InspectionOperation {

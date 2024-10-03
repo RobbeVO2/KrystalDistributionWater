@@ -1,4 +1,4 @@
-package be.kdg.mf.water.Domain;
+package be.kdg.mf.water.domain;
 
 public enum Status {
     BO, // bunker operation

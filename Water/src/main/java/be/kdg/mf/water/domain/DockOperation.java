@@ -1,9 +1,8 @@
-package be.kdg.mf.water.Domain;
+package be.kdg.mf.water.domain;
 
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 @Entity
 public class DockOperation {

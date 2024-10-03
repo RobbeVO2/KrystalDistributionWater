@@ -1,7 +1,7 @@
-package be.kdg.mf.water.Controllers;
+package be.kdg.mf.water.controllers;
 
-import be.kdg.mf.water.Domain.Ship;
-import be.kdg.mf.water.Services.ShipService;
+import be.kdg.mf.water.domain.Ship;
+import be.kdg.mf.water.services.ShipService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;

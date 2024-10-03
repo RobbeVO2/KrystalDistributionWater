@@ -1,10 +1,8 @@
-package be.kdg.mf.water.Domain;
+package be.kdg.mf.water.domain;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 @Entity
