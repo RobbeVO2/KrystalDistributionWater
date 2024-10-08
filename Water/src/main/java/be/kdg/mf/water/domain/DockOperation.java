@@ -19,17 +19,34 @@ public class DockOperation {
     @OneToOne
     private BunkerOperation bunkerOperation;
 
-    public DockOperation(long dockOperationId, LocalDateTime arrivalTime, LocalDateTime departureTime, Status status, InspectionOperation inspectionOperation, BunkerOperation bunkerOperation) {
+    @ManyToOne
+    private Ship ship;
+
+
+    public DockOperation(long dockOperationId, LocalDateTime arrivalTime, LocalDateTime departureTime, Status status, InspectionOperation inspectionOperation, BunkerOperation bunkerOperation , Ship ship) {
         this.dockOperationId = dockOperationId;
         this.arrivalTime = arrivalTime;
         this.departureTime = departureTime;
         this.status = status;
         this.inspectionOperation = inspectionOperation;
         this.bunkerOperation = bunkerOperation;
+        this.ship = ship;
     }
 
     public DockOperation() {
 
+    }
+
+    public void setDockOperationId(long dockOperationId) {
+        this.dockOperationId = dockOperationId;
+    }
+
+    public Ship getShip() {
+        return ship;
+    }
+
+    public void setShip(Ship ship) {
+        this.ship = ship;
     }
 
     public long getDockOperationId() {

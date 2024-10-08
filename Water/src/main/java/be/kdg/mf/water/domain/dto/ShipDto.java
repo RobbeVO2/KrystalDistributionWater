@@ -13,5 +13,22 @@ public class ShipDto {
 
     private String purchaseOrderNumber;
 
+    // Getters and setters
+    public String getShipNumber() {
+        return shipNumber;
+    }
+
+    public void setShipNumber(String shipNumber) {
+        this.shipNumber = shipNumber;
+    }
+
+    public String getPurchaseOrderNumber() {
+        return purchaseOrderNumber;
+    }
+
+    public void setPurchaseOrderNumber(String purchaseOrderNumber) {
+        this.purchaseOrderNumber = purchaseOrderNumber;
+    }
+
 
 }

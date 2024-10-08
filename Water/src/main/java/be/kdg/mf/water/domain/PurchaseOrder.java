@@ -23,6 +23,9 @@ public class PurchaseOrder {
     @OneToMany
     private List<OrderLine> orderLines = new ArrayList<>();
 
+    @ManyToOne
+    private Ship ship;
+
     public PurchaseOrder() {
 
     }
@@ -42,12 +45,32 @@ public class PurchaseOrder {
         return CalculateTotalPrice() * 0.01;
     }
 
-    public PurchaseOrder(UUID referenceUUID, String poNr, String vesselNr, CustomerParty customerParty, ArrayList<OrderLine> orderLines) {
+    public PurchaseOrder(UUID referenceUUID, String poNr, String vesselNr, CustomerParty customerParty, SellerParty sellerParty, ArrayList<OrderLine> orderLines, Ship ship) {
         this.referenceUUID = referenceUUID;
         this.poNr = poNr;
         this.vesselNr = vesselNr;
         this.customerParty = customerParty;
         this.orderLines = orderLines;
+        this.ship = ship;
+        this.sellerParty = sellerParty;
+    }
+
+
+
+    public SellerParty getSellerParty() {
+        return sellerParty;
+    }
+
+    public void setSellerParty(SellerParty sellerParty) {
+        this.sellerParty = sellerParty;
+    }
+
+    public Ship getShip() {
+        return ship;
+    }
+
+    public void setShip(Ship ship) {
+        this.ship = ship;
     }
 
     public UUID getReferenceUUID() {

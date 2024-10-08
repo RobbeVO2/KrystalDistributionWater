@@ -1,10 +1,14 @@
 package be.kdg.mf.water.controllers;
 
 import be.kdg.mf.water.domain.Ship;
+import be.kdg.mf.water.domain.dto.ShipDto;
 import be.kdg.mf.water.services.ShipService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
@@ -47,9 +51,17 @@ public class ShipController {
         return "registerShip";
     }
 
-    @PostMapping
-    public String addShip(Ship ship) {
-        shipService.addShip(ship);
-        return "redirect:/ships";
+    @PostMapping("/add-ship")
+    public String addShip(@ModelAttribute("ship") @Valid ShipDto shipDto, BindingResult errors) {
+        if (errors.hasErrors()) {
+            return "registerShip";
+        }
+        try {
+            shipService.addShipAndDockOperation(shipDto);  // New service method to handle the logic
+            return "redirect:/ships";  // Redirect to the ship list
+        } catch (Exception e) {
+            // Handle any exception (e.g., ship or purchase order not found)
+            return "errorPage";  // You can return an error page or handle the error more specifically
+        }
     }
 }
