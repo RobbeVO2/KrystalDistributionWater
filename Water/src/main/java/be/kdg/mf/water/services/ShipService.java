@@ -26,16 +26,19 @@ public class ShipService {
 
     public void addShipAndDockOperation(ShipDto shipDto) throws Exception {
         // Check if ship exists
-        Optional<Ship> shipOptional = shipRepository.findById(shipDto.getShipNumber());
+        //Optional<Ship> shipOptional = shipRepository.findById(shipDto.getShipNumber());
+        Optional<Ship> shipOptional = shipRepository.findShipWithPurchaseOrderAndDockOperation(shipDto.getShipNumber());
         if (shipOptional.isEmpty()) {
             throw new Exception("Ship not found");
         }
 
         Ship ship = shipOptional.get();
 
+
+
         // Check if the ship has the PurchaseOrder with the given PONumber
         boolean hasPurchaseOrder = ship.getPurchaseOrders().stream()
-                .anyMatch(po -> po.getPoNr().equals(shipDto.getPurchaseOrderNumber()));
+                .anyMatch(po -> po.getPoNr().equals(shipDto.getPoNr()));
 
         if (!hasPurchaseOrder) {
             throw new Exception("Purchase Order not found for the given ship");

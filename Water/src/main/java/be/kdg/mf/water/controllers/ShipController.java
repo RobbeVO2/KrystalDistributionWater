@@ -52,7 +52,7 @@ public class ShipController {
     }
 
     @PostMapping("/add-ship")
-    public String addShip(@ModelAttribute("ship") @Valid ShipDto shipDto, BindingResult errors) {
+    public String addShip(@ModelAttribute("shipDto") @Valid ShipDto shipDto, BindingResult errors) {
         if (errors.hasErrors()) {
             return "registerShip";
         }

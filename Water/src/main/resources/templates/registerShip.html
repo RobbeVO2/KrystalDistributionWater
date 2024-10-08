@@ -9,14 +9,15 @@
 <body>
 <div class="container">
     <h1>Add New Ship</h1>
-    <form action="/add-ship" method="POST">
+    <form action="/add-ship" method="POST" th:object="${shipDto}">
+
         <div class="form-group">
             <label for="shipNumber">Ship Number:</label>
-            <input type="text" class="form-control" id="shipNumber" name="shipNumber" required>
+            <input type="text" class="form-control" id="shipNumber" th:field="*{shipNumber}" required>
         </div>
         <div class="form-group">
-            <label for="purchaseOrder">Purchase Order:</label>
-            <input type="text" class="form-control" id="purchaseOrder" name="purchaseOrder" required>
+            <label for="poNr">Purchase Order Number:</label>
+            <input type="text" class="form-control" id="poNr" th:field="*{poNr}" required>
         </div>
         <button type="submit" class="btn btn-success">Add Ship</button>
     </form>

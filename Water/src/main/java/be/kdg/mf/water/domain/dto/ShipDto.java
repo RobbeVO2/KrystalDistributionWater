@@ -11,7 +11,7 @@ public class ShipDto {
 
     private String shipNumber;
 
-    private String purchaseOrderNumber;
+    private String poNr;
 
     // Getters and setters
     public String getShipNumber() {
@@ -22,13 +22,11 @@ public class ShipDto {
         this.shipNumber = shipNumber;
     }
 
-    public String getPurchaseOrderNumber() {
-        return purchaseOrderNumber;
+    public String getPoNr() {
+        return poNr;
     }
 
-    public void setPurchaseOrderNumber(String purchaseOrderNumber) {
-        this.purchaseOrderNumber = purchaseOrderNumber;
+    public void setPoNr(String poNr) {
+        this.poNr = poNr;
     }
-
-
 }

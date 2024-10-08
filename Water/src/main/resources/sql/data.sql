@@ -56,11 +56,11 @@ VALUES (gen_random_uuid(), 'Seller A', '999 Willow St'),
 
 -- Inserting into purchase_order
 INSERT INTO purchase_order (customer_party_customer_id, seller_party_seller_id, referenceuuid, po_nr, vessel_nr)
-VALUES ((SELECT customer_id FROM customer_party LIMIT 1 OFFSET 0), (SELECT seller_id FROM seller_party LIMIT 1 OFFSET 0), gen_random_uuid(), 'PO12345', 'Vessel001'),
-       ((SELECT customer_id FROM customer_party LIMIT 1 OFFSET 1), (SELECT seller_id FROM seller_party LIMIT 1 OFFSET 1), gen_random_uuid(), 'PO67890', 'Vessel002'),
-       ((SELECT customer_id FROM customer_party LIMIT 1 OFFSET 2), (SELECT seller_id FROM seller_party LIMIT 1 OFFSET 2), gen_random_uuid(), 'PO11111', 'Vessel003'),
-       ((SELECT customer_id FROM customer_party LIMIT 1 OFFSET 3), (SELECT seller_id FROM seller_party LIMIT 1 OFFSET 3), gen_random_uuid(), 'PO22222', 'Vessel004'),
-       ((SELECT customer_id FROM customer_party LIMIT 1 OFFSET 4), (SELECT seller_id FROM seller_party LIMIT 1 OFFSET 4), gen_random_uuid(), 'PO33333', 'Vessel005');
+VALUES ((SELECT customer_id FROM customer_party LIMIT 1 OFFSET 0), (SELECT seller_id FROM seller_party LIMIT 1 OFFSET 0), gen_random_uuid(), 'PO12345', 'Ship001'),
+       ((SELECT customer_id FROM customer_party LIMIT 1 OFFSET 1), (SELECT seller_id FROM seller_party LIMIT 1 OFFSET 1), gen_random_uuid(), 'PO67890', 'Ship002'),
+       ((SELECT customer_id FROM customer_party LIMIT 1 OFFSET 2), (SELECT seller_id FROM seller_party LIMIT 1 OFFSET 2), gen_random_uuid(), 'PO11111', 'Ship003'),
+       ((SELECT customer_id FROM customer_party LIMIT 1 OFFSET 3), (SELECT seller_id FROM seller_party LIMIT 1 OFFSET 3), gen_random_uuid(), 'PO22222', 'Ship004'),
+       ((SELECT customer_id FROM customer_party LIMIT 1 OFFSET 4), (SELECT seller_id FROM seller_party LIMIT 1 OFFSET 4), gen_random_uuid(), 'PO33333', 'Ship005');
 
 -- Inserting into customer_party_purchase_orders
 INSERT INTO customer_party_purchase_orders (customer_party_customer_id, purchase_orders_referenceuuid)
