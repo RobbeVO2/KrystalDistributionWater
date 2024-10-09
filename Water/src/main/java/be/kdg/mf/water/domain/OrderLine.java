@@ -10,7 +10,7 @@ public class OrderLine {
     private long lineNumber;
     private double quantity;
 
-    @OneToOne
+    @ManyToOne
     private Material material;
 
     public OrderLine(long lineNumber, double quantity, Material material) {

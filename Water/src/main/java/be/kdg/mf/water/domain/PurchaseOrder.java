@@ -12,11 +12,13 @@ public class PurchaseOrder {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID referenceUUID;
+
     private String poNr;
-    @OneToOne
+
+    @ManyToOne
     private CustomerParty customerParty;
 
-    @OneToOne
+    @ManyToOne
     private SellerParty sellerParty;
 
     @OneToMany
@@ -24,6 +26,8 @@ public class PurchaseOrder {
 
     @ManyToOne
     private Ship ship;
+
+
 
     public PurchaseOrder() {
 
@@ -110,6 +114,10 @@ public class PurchaseOrder {
     }
 
     public void setOrderLines(ArrayList<OrderLine> orderLines) {
+        this.orderLines = orderLines;
+    }
+
+    public void setOrderLines(List<OrderLine> orderLines) {
         this.orderLines = orderLines;
     }
 }

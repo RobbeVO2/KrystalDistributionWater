@@ -1,11 +1,14 @@
 package be.kdg.mf.water.services;
 
+import be.kdg.mf.water.controllers.api.PurchaseOrdersController;
 import be.kdg.mf.water.domain.*;
 import be.kdg.mf.water.domain.dto.OrderLineDto;
 import be.kdg.mf.water.domain.dto.PurchaseOrderDto;
 import be.kdg.mf.water.repositorys.*;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -33,13 +36,15 @@ public class PurchaseOrderService {
         this.materialRepository = materialRepository;
     }
 
-
+    @Transactional
     public void addPurchaseOrder(PurchaseOrderDto purchaseOrderDto) {
+
 
         try {
             Optional<CustomerParty> customerPartyOptional = customerPartyRepository.findByNameAndAddress(purchaseOrderDto.getCustomerPartyName(), purchaseOrderDto.getCustomerPartyAddress());
             CustomerParty customerParty = null;
             SellerParty sellerParty = null;
+            ArrayList<OrderLine> orderLines = new ArrayList<>();
             if (customerPartyOptional.isEmpty()) {
                 customerParty = new CustomerParty();
                 customerParty.setName(purchaseOrderDto.getCustomerPartyName());
@@ -72,14 +77,28 @@ public class PurchaseOrderService {
                 Optional<Material> materialOptional = materialRepository.findByMaterialType(orderLineDto.getMaterialType());
                 if (materialOptional.isEmpty()) {
                     throw new Exception("Material not found for type: " + orderLineDto.getMaterialType());
+                } else {
+                    Material material = materialOptional.get();
+                    OrderLine orderLine = new OrderLine();
+                    orderLine.setMaterial(material);
+                    orderLine.setQuantity(orderLineDto.getQuantity());
+                    orderLines.add(orderLine);
+                    orderLineRepository.save(orderLine);
+
                 }
+            }
 
+            PurchaseOrder purchaseOrder = new PurchaseOrder();
+            purchaseOrder.setCustomerParty(customerParty);
+            purchaseOrder.setSellerParty(sellerParty);
+            purchaseOrder.setShip(ship);
+            purchaseOrder.setOrderLines(orderLines);
+            purchaseOrder.setPoNr(purchaseOrderDto.getPoNr());
 
+            purchaseOrderRepository.save(purchaseOrder);
 
         } catch (Exception e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
-
-
     }
 }

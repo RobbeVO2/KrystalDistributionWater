@@ -1,0 +1,25 @@
+###
+POST localhost:8080/api/Add-PurchaseOrder
+Content-Type: application/json
+
+{
+  "poNr": "PO-1235656",
+  "customerPartyName": "",
+  "customerPartyAddress": "",
+  "sellerPartyName": "Seller A",
+  "sellerPartyAddress": "999 Willow St",
+  "shipNumber": "Ship001",
+  "orderLines": [
+    {
+      "materialType": "SD",
+      "quantity": 100
+    },
+    {
+        "materialType": "GP",
+      "quantity": 200
+    }
+  ]
+}
+
+
+
