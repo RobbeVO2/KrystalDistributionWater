@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 @Entity
@@ -14,10 +15,10 @@ public class BunkerOperation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long bunkerOperationId;
-    private LocalTime startTime;
-    private LocalTime EndTime;
+    private LocalDateTime startTime;
+    private LocalDateTime EndTime;
 
-    public BunkerOperation(long bunkerOperationId, LocalTime startTime, LocalTime endTime) {
+    public BunkerOperation(long bunkerOperationId, LocalDateTime startTime, LocalDateTime endTime) {
         this.bunkerOperationId = bunkerOperationId;
         this.startTime = startTime;
         EndTime = endTime;
@@ -37,19 +38,19 @@ public class BunkerOperation {
         this.bunkerOperationId = bunkerOperationId;
     }
 
-    public LocalTime getStartTime() {
+    public LocalDateTime getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(LocalTime startTime) {
+    public void setStartTime(LocalDateTime startTime) {
         this.startTime = startTime;
     }
 
-    public LocalTime getEndTime() {
+    public LocalDateTime getEndTime() {
         return EndTime;
     }
 
-    public void setEndTime(LocalTime endTime) {
+    public void setEndTime(LocalDateTime endTime) {
         EndTime = endTime;
     }
 }

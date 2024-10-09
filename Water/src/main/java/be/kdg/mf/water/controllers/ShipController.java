@@ -3,6 +3,7 @@ package be.kdg.mf.water.controllers;
 import be.kdg.mf.water.domain.Ship;
 import be.kdg.mf.water.domain.dto.ShipDto;
 import be.kdg.mf.water.services.ShipService;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -47,10 +48,11 @@ public class ShipController {
 
 
     @GetMapping("/add-ship")
-    public String registerShip() {
+    public String registerShip(Model model) {
+        model.addAttribute("shipDto", new ShipDto());
         return "registerShip";
     }
-
+    @Transactional
     @PostMapping("/add-ship")
     public String addShip(@ModelAttribute("shipDto") @Valid ShipDto shipDto, BindingResult errors) {
         if (errors.hasErrors()) {

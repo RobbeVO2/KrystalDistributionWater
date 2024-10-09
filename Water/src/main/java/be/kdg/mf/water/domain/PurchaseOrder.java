@@ -13,7 +13,6 @@ public class PurchaseOrder {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID referenceUUID;
     private String poNr;
-    private String vesselNr;
     @OneToOne
     private CustomerParty customerParty;
 
@@ -45,10 +44,17 @@ public class PurchaseOrder {
         return CalculateTotalPrice() * 0.01;
     }
 
-    public PurchaseOrder(UUID referenceUUID, String poNr, String vesselNr, CustomerParty customerParty, SellerParty sellerParty, ArrayList<OrderLine> orderLines, Ship ship) {
+    public PurchaseOrder(UUID referenceUUID, String poNr, CustomerParty customerParty, SellerParty sellerParty, ArrayList<OrderLine> orderLines, Ship ship) {
         this.referenceUUID = referenceUUID;
         this.poNr = poNr;
-        this.vesselNr = vesselNr;
+        this.customerParty = customerParty;
+        this.orderLines = orderLines;
+        this.ship = ship;
+        this.sellerParty = sellerParty;
+    }
+
+    public PurchaseOrder( String poNr, CustomerParty customerParty, SellerParty sellerParty, ArrayList<OrderLine> orderLines, Ship ship) {
+        this.poNr = poNr;
         this.customerParty = customerParty;
         this.orderLines = orderLines;
         this.ship = ship;
@@ -89,13 +95,7 @@ public class PurchaseOrder {
         this.poNr = poNr;
     }
 
-    public String getVesselNr() {
-        return vesselNr;
-    }
 
-    public void setVesselNr(String vesselNr) {
-        this.vesselNr = vesselNr;
-    }
 
     public CustomerParty getCustomerParty() {
         return customerParty;
