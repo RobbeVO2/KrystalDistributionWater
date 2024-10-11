@@ -11,8 +11,17 @@ import java.util.Optional;
 @Repository
 public interface ShipRepository extends JpaRepository<Ship,String> {
 
-    @Query("SELECT s FROM Ship s LEFT JOIN FETCH s.purchaseOrders po LEFT JOIN FETCH s.dockOperations do WHERE s.shipNumber = :shipNumber")
+    @Query("SELECT DISTINCT s FROM Ship s LEFT JOIN FETCH s.purchaseOrders po LEFT JOIN FETCH s.dockOperations do WHERE s.shipNumber = :shipNumber")
     Optional<Ship> findShipWithPurchaseOrderAndDockOperation(@Param("shipNumber") String shipNumber);
+
+
+    @Query("SELECT s FROM Ship s LEFT JOIN FETCH s.purchaseOrders WHERE s.shipNumber = :shipNumber")
+    Optional<Ship> findShipAndPurchaseOrdersByShipNumber(@Param("shipNumber") String shipNumber);
+
+//    Optional<Ship> findShipAndAndPurchaseOrdersByShipNumber(String shipNumber);
+
+
+
 
     Optional<Ship> findByShipNumber(String shipNumber);
 

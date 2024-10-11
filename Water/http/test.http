@@ -3,9 +3,9 @@ POST localhost:8080/api/Add-PurchaseOrder
 Content-Type: application/json
 
 {
-  "poNr": "PO-1235656",
-  "customerPartyName": "",
-  "customerPartyAddress": "",
+  "poNr": "PO-1",
+  "customerPartyName": "afi hamid",
+  "customerPartyAddress": "Generaal de ceuninckStraat 58",
   "sellerPartyName": "Seller A",
   "sellerPartyAddress": "999 Willow St",
   "shipNumber": "Ship001",
@@ -20,6 +20,126 @@ Content-Type: application/json
     }
   ]
 }
+
+###
+POST localhost:8080/api/Add-PurchaseOrder
+Content-Type: application/json
+
+{
+  "poNr": "PO-2",
+  "customerPartyName": "afi hamidaa",
+  "customerPartyAddress": "Generaal de ceuninckStraat 58aa",
+  "sellerPartyName": "Seller A",
+  "sellerPartyAddress": "999 Willow St",
+  "shipNumber": "Ship002",
+  "orderLines": [
+    {
+      "materialType": "SD",
+      "quantity": 300
+    },
+    {
+      "materialType": "GP",
+      "quantity": 330
+    }
+  ]
+}
+
+###
+POST localhost:8080/api/Add-PurchaseOrder
+Content-Type: application/json
+
+{
+  "poNr": "PO-3",
+  "customerPartyName": "afi hamidss",
+  "customerPartyAddress": "Generaal de ceuninckStraat 58ss",
+  "sellerPartyName": "Seller A",
+  "sellerPartyAddress": "999 Willow St",
+  "shipNumber": "Ship002",
+  "orderLines": [
+    {
+      "materialType": "SD",
+      "quantity": 110
+    },
+    {
+      "materialType": "GP",
+      "quantity": 210
+    }
+  ]
+}
+
+
+
+
+
+
+### initialize dock operation
+
+POST localhost:8080/api/Initialize-DockOperation
+Content-Type: application/json
+
+{
+  "shipNumber": "Ship001",
+  "poNr": "PO-1"
+}
+
+### initialize dock operation
+
+POST localhost:8080/api/Initialize-DockOperation
+Content-Type: application/json
+
+{
+  "shipNumber": "Ship002",
+  "poNr": "PO-2"
+}
+
+### initialize dock operation
+
+POST localhost:8080/api/Initialize-DockOperation
+Content-Type: application/json
+
+{
+  "shipNumber": "Ship002",
+  "poNr": "PO-3"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### initialize dock operation
+
+POST localhost:8080/api/Initialize-DockOperation
+Content-Type: application/json
+
+{
+  "shipNumber": "Ship001",
+  "poNr": "PO12345"
+}
+
+
+### complete dock operation and the ship is ready to leave the dock
+
+POST localhost:8080/api/dockOperation/6/completeLoading
+Content-Type: application/json
+
+
+### Get the ship details
+
+GET localhost:8080/api/ship/Ship001/latest-dock-operation
 
 
 

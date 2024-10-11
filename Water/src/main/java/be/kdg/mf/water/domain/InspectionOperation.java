@@ -15,11 +15,13 @@ public class InspectionOperation {
     private long inspectionOperationId;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
+    private String inspectionNumber;
 
-    public InspectionOperation(long inspectionOperationId, LocalDateTime startTime, LocalDateTime endTime) {
+    public InspectionOperation(long inspectionOperationId, LocalDateTime startTime, LocalDateTime endTime, String inspectionNumber) {
         this.inspectionOperationId = inspectionOperationId;
         this.startTime = startTime;
         this.endTime = endTime;
+        this.inspectionNumber = inspectionNumber;
     }
 
     public InspectionOperation() {
@@ -48,5 +50,13 @@ public class InspectionOperation {
 
     public void setEndTime(LocalDateTime endTime) {
         this.endTime = endTime;
+    }
+
+    public String getInspectionNumber() {
+        return inspectionNumber;
+    }
+
+    public void setInspectionNumber(String inspectionNumber) {
+        this.inspectionNumber = inspectionNumber;
     }
 }
