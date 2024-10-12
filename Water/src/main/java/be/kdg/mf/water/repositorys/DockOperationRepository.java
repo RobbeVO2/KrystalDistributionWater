@@ -19,4 +19,6 @@ public interface DockOperationRepository extends JpaRepository<DockOperation, Lo
             "ORDER BY d.arrivalTime DESC")
     List<DockOperation> findDockOperationByShip_ShipNumber(@Param("shipNumber") String shipNumber);
 
+
+
 }

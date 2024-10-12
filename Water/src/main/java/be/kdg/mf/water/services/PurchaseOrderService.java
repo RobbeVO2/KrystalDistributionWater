@@ -9,6 +9,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 
@@ -95,7 +96,11 @@ public class PurchaseOrderService {
             purchaseOrder.setOrderLines(orderLines);
             purchaseOrder.setPoNr(purchaseOrderDto.getPoNr());
 
+            var purchaseOrders = ship.getPurchaseOrders();
+            purchaseOrders.add(purchaseOrder);
             purchaseOrderRepository.save(purchaseOrder);
+            shipRepository.save(ship);
+
 
         } catch (Exception e) {
             throw new RuntimeException(e);
