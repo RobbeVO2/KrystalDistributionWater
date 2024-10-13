@@ -9,6 +9,7 @@ import be.kdg.mf.water.domain.dto.BunkerOperationDto;
 import be.kdg.mf.water.repositorys.BunkerOperationRepository;
 import be.kdg.mf.water.repositorys.DockOperationRepository;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -16,7 +17,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
-
+@Slf4j
 @Service
 public class BunkerOperationService {
 
@@ -34,6 +35,7 @@ public class BunkerOperationService {
 
     @Transactional
     public String scheduleBunkerOperationForShip(BunkerOperationDto bunkerOperationDto) {
+        log.info("Scheduling bunker operation for ship with number: {}", bunkerOperationDto.getShipNumber());
 
         String shipNumber = bunkerOperationDto.getShipNumber();
         LocalDateTime startTime = bunkerOperationDto.getStartTime();
@@ -42,7 +44,8 @@ public class BunkerOperationService {
         List<DockOperation> dockOperations = dockOperationRepository.findDockOperationByShip_ShipNumber(shipNumber);
 
         if (dockOperations.isEmpty()) {
-            return "No dock operations found for the ship.";
+            log.error("No dock operations found for ship with number: {}", shipNumber);
+            throw new IllegalArgumentException("No dock operations found for ship with number: " + shipNumber);
         }
 
         // Get the latest dock operation (first in the list)
@@ -50,25 +53,29 @@ public class BunkerOperationService {
 
         BunkerOperation bunkerOperation = latestDockOperation.getBunkerOperation();
         if (bunkerOperation == null) {
-            return "No existing Bunker operation initialized for this dock operation.";
+            log.error("No bunker operation found for ship with number: {}", shipNumber);
+            throw new IllegalArgumentException("No bunker operation found for ship with number: " + shipNumber);
         }
 
-        // Verify that the desired startTime is within the allowed window (between 12 AM and 12 PM)
-        if (!isValidBunkerOperationStartTime(startTime)) {
-            return "Invalid start time. Bunker operations can only be scheduled between 12 AM and 12 PM.";
-        }
 
         // Check if the number of scheduled operations for the day has been reached
 
         var amountOfBunkerOperations = calculateBunkerOperationCountForDay(startTime.toLocalDate());
 
         if (amountOfBunkerOperations >= bunkerOperationsConfig.getMaxBunkerOperationsPerDay()) {
-            return "Maximum number of bunker operations reached for this day.";
+            log.error("The maximum number of bunker operations for the day has been reached.");
+            throw new IllegalArgumentException("The maximum number of bunker operations for the day has been reached.");
+        }
+
+        // Verify that the desired startTime is within the allowed window (between 12 AM and 12 PM)
+        if (!isValidBunkerOperationStartTime(startTime)) {
+            log.error("Invalid start time for bunker operation: {}", startTime);
+            throw new IllegalArgumentException("Invalid start time for bunker operation: " + startTime);
         }
 
         // Create and save the BunkerOperation
         bunkerOperation.setStartTime(startTime);
-        bunkerOperation.setEndTime(startTime.plusHours(4));  // Each Bunker Operation lasts 4 hours
+        bunkerOperation.setEndTime(startTime.plusHours(bunkerOperationsConfig.getBunkerOperationDurationInHours()));  // Each Bunker Operation lasts 4 hours
         bunkerOperationRepository.save(bunkerOperation);
 
         // Associate the BunkerOperation with the latest DockOperation
@@ -81,11 +88,11 @@ public class BunkerOperationService {
 
     @Transactional
     public List<BunkerOperation> getBunkerOperationsForToday() {
-        LocalDateTime todayStart = LocalDate.now().atStartOfDay();  // 12:00 AM today
-        LocalDateTime todayEnd = todayStart.plusDays(1).minusNanos(1);  // 11:59:59 PM today
+        log.info("Retrieving bunker operations for today");
+        LocalDate today = LocalDate.now();
 
-        // Query to find all bunker operations within today's time range
-        return bunkerOperationRepository.findByStartTimeBetween(todayStart, todayEnd);
+
+        return bunkerOperationRepository.findByStartTimeDate(today);
     }
 
 
@@ -93,6 +100,7 @@ public class BunkerOperationService {
 
     // Helper to check if the startTime is within 12 AM to 12 PM
     private boolean isValidBunkerOperationStartTime(LocalDateTime startTime) {
+        log.info("Checking if the start time for the bunker operation is within the allowed window: {}", startTime);
         // Extract the date and time from the provided start time
         LocalDate operationDate = startTime.toLocalDate();
         LocalTime operationTime = startTime.toLocalTime();
@@ -100,8 +108,11 @@ public class BunkerOperationService {
         // Get today's date for comparison
         LocalDate today = LocalDate.now();
 
-        // Define the cutoff time for the last possible bunker operation (8:00 PM)
-        LocalTime latestAllowedStartTime = LocalTime.of(20, 0); // 8:00 PM
+        int duration = bunkerOperationsConfig.getBunkerOperationDurationInHours();
+        int latestAllowedHour = 24 - duration;
+
+
+        LocalTime latestAllowedStartTime = LocalTime.of(latestAllowedHour, 0); // 8:00 PM
 
         // Check if the operation date matches today's date and the time is before the cutoff
         return operationDate.equals(today) && !operationTime.isAfter(latestAllowedStartTime);
@@ -109,7 +120,7 @@ public class BunkerOperationService {
 
 
     private long calculateBunkerOperationCountForDay(LocalDate day) {
-        // Define the start and end of the given day (full 24-hour window)
+        log.info("Calculating the number of bunker operations for the day: {}", day);
         LocalDateTime startOfDay = day.atStartOfDay();
         LocalDateTime endOfDay = startOfDay.plusDays(1).minusNanos(1);  // End of the day (11:59:59.999)
 

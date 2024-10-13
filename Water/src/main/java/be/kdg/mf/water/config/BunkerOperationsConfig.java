@@ -1,19 +1,17 @@
 package be.kdg.mf.water.config;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+@Setter
+@Getter
 @Component
 @ConfigurationProperties(prefix = "bunkeroperations")
 public class BunkerOperationsConfig {
 
     private int maxBunkerOperationsPerDay;
+    private int bunkerOperationDurationInHours;
 
-    public int getMaxBunkerOperationsPerDay() {
-        return maxBunkerOperationsPerDay;
-    }
-
-    public void setMaxBunkerOperationsPerDay(int maxBunkerOperationsPerDay) {
-        this.maxBunkerOperationsPerDay = maxBunkerOperationsPerDay;
-    }
 }

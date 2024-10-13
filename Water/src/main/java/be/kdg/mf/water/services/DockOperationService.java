@@ -9,6 +9,7 @@ import be.kdg.mf.water.repositorys.DockOperationRepository;
 import be.kdg.mf.water.repositorys.InspectionOperationRepository;
 import be.kdg.mf.water.repositorys.ShipRepository;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -16,6 +17,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
+@Slf4j
 @Service
 public class DockOperationService {
 
@@ -42,8 +44,10 @@ public class DockOperationService {
             // Check if ship exists
             Optional<Ship> shipOptional = shipRepository.findShipAndPurchaseOrdersByShipNumber(shipDto.getShipNumber());
             if (shipOptional.isEmpty()) {
-                throw new Exception("Ship not found");
+                log.error("Ship not found with number: {}", shipDto.getShipNumber());
+                throw new Exception("Ship not found with number: " + shipDto.getShipNumber());
             }
+
 
             Ship ship = shipOptional.get();
 
@@ -52,7 +56,8 @@ public class DockOperationService {
                     .anyMatch(po -> po.getPoNr().equals(shipDto.getPoNr()));
 
             if (!hasPurchaseOrder) {
-                throw new Exception("Purchase Order not found for the given ship");
+                log.error("Purchase order not found with number: {}", shipDto.getPoNr());
+                throw new Exception("Purchase order not found with number: " + shipDto.getPoNr());
             }
 
             // Create DockOperation and associated operations
@@ -60,7 +65,7 @@ public class DockOperationService {
             dockOperation.setShip(ship);
             dockOperation.setArrivalTime(LocalDateTime.now());
 
-            dockOperation.setStatus(Status.IO);
+            log.info("New Dock operation has been created for ship with number: {}", shipDto.getShipNumber());
 
             // Step 1: Schedule Inspection Operation
             InspectionOperation inspectionOperation = new InspectionOperation();
@@ -68,8 +73,10 @@ public class DockOperationService {
             inspectionOperation.setEndTime(LocalDateTime.now().plusMinutes(5));  // Since we want the inspection to be done isntantly and its always positive we set the endTime to plus 1 minute of its start time
             inspectionOperation.setInspectionNumber(generateInspectionNumber());  // Generate inspection number
             inspectionOperationRepository.save(inspectionOperation);
-            dockOperation.setInspectionOperation(inspectionOperation);
 
+            log.info("Inspection operation has been scheduled for dock operation");
+            dockOperation.setInspectionOperation(inspectionOperation);
+            dockOperation.setStatus(Status.IO);
 
 
             BunkerOperation bunkerOperation = new BunkerOperation();
@@ -79,19 +86,22 @@ public class DockOperationService {
 
             // Save the dock operation
             dockOperationRepository.save(dockOperation);
+            log.info("Dock operation has been saved");
             return true;
 
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Dock operation initialization failed due to an internal server error", e);
             return false;
         }
     }
 
     @Transactional
     public void CompleteLoading(Long dockOperationId) throws Exception {
+
         Optional<DockOperation> dockOperationOptional = dockOperationRepository.findById(dockOperationId);
         if (dockOperationOptional.isEmpty()) {
-            throw new Exception("Dock operation not found");
+            log.error("Dock operation not found with id: {}", dockOperationId);
+            throw new Exception("Dock operation not found with id: " + dockOperationId);
         }
 
         DockOperation dockOperation = dockOperationOptional.get();
@@ -100,8 +110,10 @@ public class DockOperationService {
             dockOperation.setStatus(Status.FINISHED);  // Mark the operation as finished
             dockOperation.setDepartureTime(LocalDateTime.now());  // Set departure time
             dockOperationRepository.save(dockOperation);  // Save the updated dock operation
+            log.info("Dock operation has been marked as finished");
         } else {
-            throw new Exception("Cannot complete loading. Dock operation is not in the loading state.");
+            log.error("Dock operation is not in the LOADING state");
+            throw new Exception("Dock operation is not in the LOADING state");
         }
     }
 
