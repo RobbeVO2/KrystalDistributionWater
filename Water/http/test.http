@@ -1,26 +1,3 @@
-###
-POST localhost:8080/api/PurchaseOrder/Add
-Content-Type: application/json
-
-{
-  "poNr": "PO-1",
-  "customerPartyName": "afi hamid",
-  "customerPartyAddress": "Generaal de ceuninckStraat 58",
-  "sellerPartyName": "Seller A",
-  "sellerPartyAddress": "999 Willow St",
-  "shipNumber": "Ship001",
-  "orderLines": [
-    {
-      "materialType": "SD",
-      "quantity": 100
-    },
-    {
-        "materialType": "GP",
-      "quantity": 200
-    }
-  ]
-}
-
 
 
 
