@@ -29,7 +29,7 @@ public class DockOperationsController {
 
 
     //initialize dock operation by registering ship and purchase order
-    @PostMapping("/Initialize-DockOperation")
+    @PostMapping("/dockOperation/Initialize")
     @Transactional
     public ResponseEntity<Void> registerShipAndPOAndInitializeDockOperation(@RequestBody @Valid ShipDto shipDto) {
         try {
@@ -71,7 +71,7 @@ public class DockOperationsController {
     }
 
     //Retrieve all data of a dock operation
-    @GetMapping("/ship/{shipNumber}/latest-dock-operation")
+    @GetMapping("/ship/{shipNumber}/dockOperation/latest")
     public ResponseEntity<DockOperationDto> getLatestDockOperation(@PathVariable String shipNumber) {
         Optional<DockOperation> dockOperation = dockOperationService.getLatestDockOperation(shipNumber);
         log.info("Retrieving latest dock operation for ship with number: {}", shipNumber);

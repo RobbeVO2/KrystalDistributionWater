@@ -24,7 +24,7 @@ public class InspectionOperationsController {
         this.inspectionOperationService = inspectionOperationService;
     }
 
-    @GetMapping("/inspection-Operations/open")
+    @GetMapping("/inspectionOperations/open")
     public ResponseEntity<List<InspectionOperation>> getOpenInspectionOperations() {
         log.info("Successfully received request for retrieving open inspection operations");
         List<InspectionOperation> operations = inspectionOperationService.getOpenInspectionOperations();
@@ -47,7 +47,7 @@ public class InspectionOperationsController {
     }
 
     // Endpoint to get completed inspections
-    @GetMapping("/inspection-Operations/completed")
+    @GetMapping("/inspectionOperations/completed")
     public ResponseEntity<List<InspectionOperation>> getCompletedInspectionOperations() {
         log.info("Successfully received request for retrieving completed inspection operations");
         List<InspectionOperation> operations = inspectionOperationService.getCompletedInspectionOperations();

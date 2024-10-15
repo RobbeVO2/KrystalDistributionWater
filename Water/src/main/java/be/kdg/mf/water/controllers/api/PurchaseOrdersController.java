@@ -19,7 +19,7 @@ public class PurchaseOrdersController {
     }
 
 
-    @PostMapping("/Add-PurchaseOrder")
+    @PostMapping("/PurchaseOrder/Add")
     @Transactional
     @ResponseStatus(HttpStatus.CREATED)
     public void addPurchaseOrder(@RequestBody @Valid PurchaseOrderDto purchaseOrderDto){

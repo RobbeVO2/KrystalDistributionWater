@@ -25,7 +25,7 @@ public class BunkerOperationsController {
     }
 
 
-    @PostMapping("/schedule-bunker-operation")
+    @PostMapping("/bunkerOperation/schedule")
     public ResponseEntity<String> scheduleBunkerOperation(@RequestBody BunkerOperationDto bunkerOperationDto) {
 
         log.info("Successfully received request to schedule bunker operation");
@@ -40,7 +40,7 @@ public class BunkerOperationsController {
     }
 
 
-    @GetMapping("/bunker-operations/today")
+    @GetMapping("/bunkerOperations/today")
     public ResponseEntity<List<BunkerOperation>> getBunkerOperationsForToday() {
         log.info("successfully received request for bunker operations for today");
         List<BunkerOperation> bunkerOperations = bunkerOperationService.getBunkerOperationsForToday();
