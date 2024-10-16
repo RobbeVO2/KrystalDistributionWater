@@ -55,6 +55,19 @@ public class DockOperationsController {
         }
     }
 
+    @PostMapping("/dockOperation/{dockOperationId}/startLoading")
+    public ResponseEntity<String> startLoading(@PathVariable Long dockOperationId) {
+        log.info("Successfully received request to start loading for dock operation with id: {}", dockOperationId);
+        try {
+            dockOperationService.StartLoading(dockOperationId);
+            log.info("Loading started for dock operation with id: {}", dockOperationId);
+            return ResponseEntity.ok("Loading started, dock operation marked as in progress.");
+        } catch (Exception e) {
+            log.error("Loading start failed for dock operation with id: {}", dockOperationId);
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
     //complete loading operation
     @PostMapping("/dockOperation/{dockOperationId}/completeLoading")
     @Transactional

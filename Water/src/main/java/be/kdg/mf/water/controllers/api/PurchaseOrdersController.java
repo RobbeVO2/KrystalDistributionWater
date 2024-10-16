@@ -4,11 +4,13 @@ import be.kdg.mf.water.domain.dto.PurchaseOrderDto;
 import be.kdg.mf.water.services.PurchaseOrderService;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/api")
 public class PurchaseOrdersController {
@@ -23,18 +25,22 @@ public class PurchaseOrdersController {
 
     @PostMapping("/PurchaseOrder/Add")
     @ResponseStatus(HttpStatus.CREATED)
-    public void addPurchaseOrder(@RequestBody @Valid PurchaseOrderDto purchaseOrderDto){
+    public void addPurchaseOrder(@RequestBody @Valid PurchaseOrderDto purchaseOrderDto) {
+        log.info("Successfully received request to add purchase order");
         purchaseOrderService.addPurchaseOrder(purchaseOrderDto);
 
     }
 
-//    @PostMapping("/PurchaseOrder/Add")
-//    @ResponseStatus(HttpStatus.CREATED)
-//    public void addPurchaseOrders(@RequestBody @Valid List<PurchaseOrderDto> purchaseOrderDtos){
-//        purchaseOrderService.addPurchaseOrder(purchaseOrderDtos);
-//
-//    }
+    @PostMapping("/PurchaseOrders/Add")
+    @ResponseStatus(HttpStatus.CREATED)
+    public void addPurchaseOrders(@RequestBody @Valid List<PurchaseOrderDto> purchaseOrderDtos) {
+        log.info("Successfully received request to add purchase orders");
+        for (PurchaseOrderDto purchaseOrderDto : purchaseOrderDtos) {
+            purchaseOrderService.addPurchaseOrder(purchaseOrderDto);
 
+        }
+
+    }
 
 
 }

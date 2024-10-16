@@ -95,6 +95,28 @@ public class DockOperationService {
         }
     }
 
+
+    public void StartLoading(Long dockOperationId) {
+
+        Optional<DockOperation> dockOperationOptional = dockOperationRepository.findById(dockOperationId);
+
+        if (dockOperationOptional.isEmpty()) {
+            log.error("Dock operation not found with id: {}", dockOperationId);
+            throw new IllegalArgumentException("Dock operation not found with id: " + dockOperationId);
+        }
+
+        DockOperation dockOperation = dockOperationOptional.get();
+
+        if (dockOperation.getStatus() == Status.BO) {
+            dockOperation.setStatus(Status.LOADING);
+            dockOperationRepository.save(dockOperation);
+            log.info("The loading for the Dock operation has been marked as in progress");
+        } else {
+            log.error("Dock operation is not in the Bunker Operation state");
+            throw new IllegalArgumentException("Dock operation is not in the INSPECTION state");
+        }
+    }
+
     @Transactional
     public void CompleteLoading(Long dockOperationId) throws Exception {
 
