@@ -31,7 +31,7 @@ Content-Type: application/json
 
 {
   "shipNumber": "Ship001",
-  "startTime": "2024-10-16T10:00:00"
+  "startTime": "2024-10-17T10:00:00"
 }
 
 
@@ -41,7 +41,7 @@ Content-Type: application/json
 
 {
   "shipNumber": "Ship002",
-  "startTime": "2024-10-16T14:00:00"
+  "startTime": "2024-10-17T14:00:00"
 }
 
 ### Get All the bunker operations for today
@@ -70,7 +70,27 @@ POST localhost:8080/api/dockOperation/7/startLoading
 
 ### we're going to touch the api endpoint in Warehouse so that the materials can be deducted from the stock
 
+POST localhost:8090/api/warehouses/transferMaterials
+Content-Type: application/json
 
+{
+  "poNr": "PO-1",
+  "customerPartyName": "afi hamid",
+  "customerPartyAddress": "Generaal de ceuninckStraat 58",
+  "sellerPartyName": "Seller A",
+  "sellerPartyAddress": "999 Willow St",
+  "shipNumber": "Ship001",
+  "orderLines": [
+    {
+      "materialType": "FE",
+      "quantity": 25000
+    },
+    {
+      "materialType": "GP",
+      "quantity": 25000
+    }
+  ]
+}
 
 
 ### complete dock operation and the ship is ready to leave the dock

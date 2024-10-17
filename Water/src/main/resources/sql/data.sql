@@ -8,11 +8,11 @@ VALUES ('2024-09-25 08:00:00', '2024-09-25 10:00:00'),
 
 -- Inserting into customer_party
 INSERT INTO customer_party (customer_id, address, name)
-VALUES (gen_random_uuid(), '123 Main St', 'Customer A'),
+VALUES (gen_random_uuid(), '123 Elm St', 'Customer A'),
        (gen_random_uuid(), '456 Oak St', 'Customer B'),
-       (gen_random_uuid(), '789 Pine St', 'Customer C'),
-       (gen_random_uuid(), '321 Birch St', 'Customer D'),
-       (gen_random_uuid(), '654 Elm St', 'Customer E');
+       (gen_random_uuid(), '789 Pine Rd', 'Customer C'),
+       (gen_random_uuid(), '101 Maple Dr', 'Customer D'),
+       (gen_random_uuid(), '202 Birch Ln', 'Customer E');
 
 -- Inserting into inspection_operation
 INSERT INTO inspection_operation (start_time, end_time, inspection_number)
@@ -24,11 +24,11 @@ VALUES ('2024-09-25 08:00:00', '2024-09-25 10:00:00', 'Inspection001'),
 
 -- Inserting into material
 INSERT INTO material (description, material_type, storage_price, selling_price)
-VALUES ('sand', 'SD', 0.85, 6.5),
-       ('betoniet', 'BNT', 1.8, 30.0),
-       ('gips', 'GP', 1, 13.0),
-       ('ijzererts', 'FE', 5, 110.0),
-       ('cement', 'CT', 3, 95.0);
+VALUES ('Gips', 'GP', 1.00, 13.0),
+       ('Ijzererts', 'FE', 5.0, 110.0),
+       ('Cement', 'CT', 3.0, 95.0),
+       ('Petcoke', 'PC', 10.0, 210.0),
+       ('Slak', 'SK', 7.0, 160.0);
 
 -- Inserting into order_line
 INSERT INTO order_line (quantity, material_material_id)
