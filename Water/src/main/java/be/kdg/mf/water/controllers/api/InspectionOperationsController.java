@@ -6,6 +6,7 @@ import be.kdg.mf.water.services.InspectionOperationService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -25,6 +26,7 @@ public class InspectionOperationsController {
     }
 
     @GetMapping("/inspectionOperations/open")
+    @PreAuthorize("hasAuthority('inspecteur')")
     public ResponseEntity<List<InspectionOperation>> getOpenInspectionOperations() {
         log.info("Successfully received request for retrieving open inspection operations");
         List<InspectionOperation> operations = inspectionOperationService.getOpenInspectionOperations();
@@ -48,6 +50,7 @@ public class InspectionOperationsController {
 
     // Endpoint to get completed inspections
     @GetMapping("/inspectionOperations/completed")
+    @PreAuthorize("hasAuthority('inspecteur')")
     public ResponseEntity<List<InspectionOperation>> getCompletedInspectionOperations() {
         log.info("Successfully received request for retrieving completed inspection operations");
         List<InspectionOperation> operations = inspectionOperationService.getCompletedInspectionOperations();

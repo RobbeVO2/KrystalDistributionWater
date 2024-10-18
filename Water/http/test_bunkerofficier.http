@@ -1,77 +1,64 @@
+### Get access token with normal user
 
-### initialize dock operation for first po-1
+POST http://localhost:8180/realms/waterside/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
 
-POST localhost:8080/api/dockOperation/Initialize
-Content-Type: application/json
+client_id=waterclient&client_secret=IwBJa1PHbsaUE2PVblCCGLNEIKx9uUVU&username=bunkerofficier&password=bunkerofficier&grant_type=password&scope=openid
 
-{
-  "shipNumber": "Ship001",
-  "poNr": "PO-1"
-}
-
-### initialize dock operation for second po-2
-
-POST localhost:8080/api/dockOperation/Initialize
-Content-Type: application/json
-
-{
-  "shipNumber": "Ship002",
-  "poNr": "PO-2"
-}
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
 
 
 ### Get All the bunker operations for today
 GET localhost:8080/api/bunkerOperations/today
-
+Authorization: Bearer {{access_token}}
 
 
 ### Set the startTime for the bunkering operation , max amount of bunker operations is 6
 POST localhost:8080/api/bunkerOperation/schedule
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "shipNumber": "Ship001",
-  "startTime": "2024-10-17T10:00:00"
+  "startTime": "2024-10-18T10:00:00"
 }
 
 
 ### Set the startTime for the bunkering operation , max amount of bunker operations is 6
 POST localhost:8080/api/bunkerOperation/schedule
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "shipNumber": "Ship002",
-  "startTime": "2024-10-17T14:00:00"
+  "startTime": "2024-10-18T14:00:00"
 }
 
 ### Get All the bunker operations for today
 GET localhost:8080/api/bunkerOperations/today
-
-
-
-
-### Get the ship details like BO , IO , PO
-
-GET localhost:8080/api/ship/Ship001/dockOperation/latest
-
-
-### Get the ship details like BO , IO , PO
-
-GET localhost:8080/api/ship/Ship002/dockOperation/latest
+Authorization: Bearer {{access_token}}
 
 
 ### the bunker operation is completed the loading can start for ship 1
 
 POST localhost:8080/api/dockOperation/6/startLoading
+Authorization: Bearer {{access_token}}
 
 ### the bunker operation is completed the loading can start for ship 2
 
 POST localhost:8080/api/dockOperation/7/startLoading
+Authorization: Bearer {{access_token}}
+
 
 ### we're going to touch the api endpoint in Warehouse so that the materials can be deducted from the stock
 
 POST localhost:8090/api/warehouses/transferMaterials
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
 
 {
   "poNr": "PO-1",
@@ -83,7 +70,7 @@ Content-Type: application/json
   "orderLines": [
     {
       "materialType": "FE",
-      "quantity": 25000
+      "quantity": 30000
     },
     {
       "materialType": "GP",
@@ -92,24 +79,8 @@ Content-Type: application/json
   ]
 }
 
-
 ### complete dock operation and the ship is ready to leave the dock
 
 POST localhost:8080/api/dockOperation/6/completeLoading
 Content-Type: application/json
-
-
-### Get the ship details like BO , IO , PO
-
-GET localhost:8080/api/ship/Ship001/dockOperation/latest
-
-
-### Get all open Inspection Operations
-
-GET localhost:8080/api/inspectionOperations/open
-
-
-### Get all completed Inspection Operations
-
-GET localhost:8080/api/inspectionOperations/completed
-
+Authorization: Bearer {{access_token}}

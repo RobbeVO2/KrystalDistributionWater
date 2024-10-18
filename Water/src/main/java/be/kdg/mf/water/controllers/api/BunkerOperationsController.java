@@ -7,6 +7,7 @@ import be.kdg.mf.water.services.BunkerOperationService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -26,6 +27,7 @@ public class BunkerOperationsController {
 
 
     @PostMapping("/bunkerOperation/schedule")
+    @PreAuthorize("hasAuthority('bunkerofficier')")
     public ResponseEntity<String> scheduleBunkerOperation(@RequestBody BunkerOperationDto bunkerOperationDto) {
 
         log.info("Successfully received request to schedule bunker operation");
@@ -41,6 +43,7 @@ public class BunkerOperationsController {
 
 
     @GetMapping("/bunkerOperations/today")
+    @PreAuthorize("hasAuthority('bunkerofficier')")
     public ResponseEntity<List<BunkerOperation>> getBunkerOperationsForToday() {
         log.info("successfully received request for bunker operations for today");
         List<BunkerOperation> bunkerOperations = bunkerOperationService.getBunkerOperationsForToday();

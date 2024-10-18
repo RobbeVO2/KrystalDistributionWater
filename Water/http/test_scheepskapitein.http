@@ -1,0 +1,55 @@
+### Get access token with normal user
+
+POST http://localhost:8180/realms/waterside/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id=waterclient&client_secret=IwBJa1PHbsaUE2PVblCCGLNEIKx9uUVU&username=scheepskapitein&password=scheepskapitein&grant_type=password&scope=openid
+
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+
+
+
+
+### initialize dock operation for first po-1
+
+POST localhost:8080/api/dockOperation/Initialize
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "shipNumber": "Ship001",
+  "poNr": "PO-1"
+}
+
+
+### initialize dock operation for second po-2
+
+POST localhost:8080/api/dockOperation/Initialize
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "shipNumber": "Ship002",
+  "poNr": "PO-2"
+}
+
+### Get the ship details like BO , IO , PO
+
+GET localhost:8080/api/ship/Ship001/dockOperation/latest
+Authorization: Bearer {{access_token}}
+
+### Get the ship details like BO , IO , PO
+
+GET localhost:8080/api/ship/Ship002/dockOperation/latest
+Authorization: Bearer {{access_token}}
+
+
+
+### Get all open Inspection Operations but this is not possible because scheepskapitein isnt authorized to perform this action!!!!!!!
+
+GET localhost:8080/api/inspectionOperations/open
+Authorization: Bearer {{access_token}}

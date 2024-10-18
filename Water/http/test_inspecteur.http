@@ -1,0 +1,25 @@
+### Get access token with normal user
+
+POST http://localhost:8180/realms/waterside/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id=waterclient&client_secret=IwBJa1PHbsaUE2PVblCCGLNEIKx9uUVU&username=inspecteur&password=inspecteur&grant_type=password&scope=openid
+
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+
+
+
+### Get all open Inspection Operations
+
+GET localhost:8080/api/inspectionOperations/open
+Authorization: Bearer {{access_token}}
+
+
+### Get all completed Inspection Operations
+
+GET localhost:8080/api/inspectionOperations/completed
+Authorization: Bearer {{access_token}}

@@ -11,6 +11,7 @@ import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
@@ -30,6 +31,7 @@ public class DockOperationsController {
 
     //initialize dock operation by registering ship and purchase order
     @PostMapping("/dockOperation/Initialize")
+    @PreAuthorize("hasAuthority('scheepskapitein')")
     @Transactional
     public ResponseEntity<Void> registerShipAndPOAndInitializeDockOperation(@RequestBody @Valid ShipDto shipDto) {
         try {
@@ -56,6 +58,7 @@ public class DockOperationsController {
     }
 
     @PostMapping("/dockOperation/{dockOperationId}/startLoading")
+    @PreAuthorize("hasAuthority('bunkerofficier')")
     public ResponseEntity<String> startLoading(@PathVariable Long dockOperationId) {
         log.info("Successfully received request to start loading for dock operation with id: {}", dockOperationId);
         try {
@@ -70,6 +73,7 @@ public class DockOperationsController {
 
     //complete loading operation
     @PostMapping("/dockOperation/{dockOperationId}/completeLoading")
+    @PreAuthorize("hasAuthority('bunkerofficier')")
     @Transactional
     public ResponseEntity<String> completeLoading(@PathVariable Long dockOperationId) {
         log.info("Successfully received request to complete loading for dock operation with id: {}", dockOperationId);
@@ -85,6 +89,7 @@ public class DockOperationsController {
 
     //Retrieve all data of a dock operation
     @GetMapping("/ship/{shipNumber}/dockOperation/latest")
+    @PreAuthorize("hasAuthority('scheepskapitein')")
     public ResponseEntity<DockOperationDto> getLatestDockOperation(@PathVariable String shipNumber) {
         Optional<DockOperation> dockOperation = dockOperationService.getLatestDockOperation(shipNumber);
         log.info("Retrieving latest dock operation for ship with number: {}", shipNumber);
