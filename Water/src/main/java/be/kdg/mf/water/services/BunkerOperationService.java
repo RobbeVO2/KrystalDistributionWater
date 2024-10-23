@@ -6,6 +6,10 @@ import be.kdg.mf.water.domain.BunkerOperation;
 import be.kdg.mf.water.domain.DockOperation;
 import be.kdg.mf.water.domain.Status;
 import be.kdg.mf.water.domain.dto.BunkerOperationDto;
+import be.kdg.mf.water.exceptions.BunkerOperationNotFoundException;
+import be.kdg.mf.water.exceptions.DockOperationNotFoundException;
+import be.kdg.mf.water.exceptions.InvalidBunkerOperationsStartTimeException;
+import be.kdg.mf.water.exceptions.MaxBunkerOperationsReachedException;
 import be.kdg.mf.water.repositorys.BunkerOperationRepository;
 import be.kdg.mf.water.repositorys.DockOperationRepository;
 import jakarta.transaction.Transactional;
@@ -37,56 +41,20 @@ public class BunkerOperationService {
     public String scheduleBunkerOperationForShip(BunkerOperationDto bunkerOperationDto) {
         log.info("Scheduling bunker operation for ship with number: {}", bunkerOperationDto.getShipNumber());
 
-        String shipNumber = bunkerOperationDto.getShipNumber();
-        LocalDateTime startTime = bunkerOperationDto.getStartTime();
+        // Retrieve dock operation and bunker operation
+        DockOperation latestDockOperation = retrieveLatestDockOperation(bunkerOperationDto.getShipNumber());
+        BunkerOperation bunkerOperation = retrieveBunkerOperation(latestDockOperation);
 
-        // Retrieve all dock operations for the given ship, including associated Inspection and Bunker operations
-        List<DockOperation> dockOperations = dockOperationRepository.findDockOperationByShip_ShipNumber(shipNumber);
+        // Check constraints for scheduling the bunker operation
+        validateBunkerOperationSchedule(bunkerOperationDto.getStartTime());
 
-        if (dockOperations.isEmpty()) {
-            log.error("No dock operations found for ship with number: {}", shipNumber);
-            throw new IllegalArgumentException("No dock operations found for ship with number: " + shipNumber);
-        }
-
-        // Get the latest dock operation (first in the list)
-        DockOperation latestDockOperation = dockOperations.get(0);
-
-        BunkerOperation bunkerOperation = latestDockOperation.getBunkerOperation();
-        if (bunkerOperation == null) {
-            log.error("No bunker operation found for ship with number: {}", shipNumber);
-            throw new IllegalArgumentException("No bunker operation found for ship with number: " + shipNumber);
-        }
-
-
-        // Check if the number of scheduled operations for the day has been reached
-
-        var amountOfBunkerOperations = calculateBunkerOperationCountForDay(startTime.toLocalDate());
-
-        if (amountOfBunkerOperations >= bunkerOperationsConfig.getMaxBunkerOperationsPerDay()) {
-            log.error("The maximum number of bunker operations for the day has been reached.");
-            throw new IllegalArgumentException("The maximum number of bunker operations for the day has been reached.");
-        }
-
-        // Verify that the desired startTime is within the allowed window (between 12 AM and 12 PM)
-        if (!isValidBunkerOperationStartTime(startTime)) {
-            log.error("Invalid start time for bunker operation: {}", startTime);
-            throw new IllegalArgumentException("Invalid start time for bunker operation: " + startTime);
-        }
-
-        // Create and save the BunkerOperation
-        bunkerOperation.setStartTime(startTime);
-        bunkerOperation.setEndTime(startTime.plusHours(bunkerOperationsConfig.getBunkerOperationDurationInHours()));  // Each Bunker Operation lasts 4 hours
-        bunkerOperationRepository.save(bunkerOperation);
-
-        // Associate the BunkerOperation with the latest DockOperation
-        latestDockOperation.setBunkerOperation(bunkerOperation);
-        latestDockOperation.setStatus(Status.BO);
-        dockOperationRepository.save(latestDockOperation);  // Save the updated DockOperation
+        // Set bunker operation timings and update dock operation
+        scheduleBunkerOperation(bunkerOperation, bunkerOperationDto.getStartTime(), latestDockOperation);
 
         return "Bunker operation successfully scheduled.";
     }
 
-    @Transactional
+
     public List<BunkerOperation> getBunkerOperationsForToday() {
         log.info("Retrieving bunker operations for today");
         LocalDate today = LocalDate.now();
@@ -94,6 +62,56 @@ public class BunkerOperationService {
 
         return bunkerOperationRepository.findByStartTimeDate(today);
     }
+
+    private DockOperation retrieveLatestDockOperation(String shipNumber) {
+        List<DockOperation> dockOperations = dockOperationRepository.findDockOperationByShip_ShipNumber(shipNumber);
+
+        if (dockOperations.isEmpty()) {
+            log.error("No dock operations found for ship with number: {}", shipNumber);
+            throw new DockOperationNotFoundException("No dock operations found for ship with number: " + shipNumber);
+        }
+
+        return dockOperations.get(0); // Get the latest dock operation
+    }
+
+    private BunkerOperation retrieveBunkerOperation(DockOperation dockOperation) {
+        BunkerOperation bunkerOperation = dockOperation.getBunkerOperation();
+
+        if (bunkerOperation == null) {
+            log.error("No bunker operation found for dock operation with ship number: {}", dockOperation.getShip().getShipNumber());
+            throw new BunkerOperationNotFoundException("No bunker operation found for ship with number: " + dockOperation.getShip().getShipNumber());
+        }
+
+        return bunkerOperation;
+    }
+
+    private void validateBunkerOperationSchedule(LocalDateTime startTime) {
+        // Check the number of scheduled operations for the day
+        if (calculateBunkerOperationCountForDay(startTime.toLocalDate()) >= bunkerOperationsConfig.getMaxBunkerOperationsPerDay()) {
+            log.error("The maximum number of bunker operations for the day has been reached.");
+            throw new MaxBunkerOperationsReachedException("The maximum number of bunker operations for the day has been reached.");
+        }
+
+        // Check if the start time is valid (within the allowed time window)
+        if (!isValidBunkerOperationStartTime(startTime)) {
+            log.error("Invalid start time for bunker operation: {}", startTime);
+            throw new InvalidBunkerOperationsStartTimeException("Invalid start time for bunker operation: " + startTime);
+        }
+    }
+
+    private void scheduleBunkerOperation(BunkerOperation bunkerOperation, LocalDateTime startTime, DockOperation dockOperation) {
+        bunkerOperation.setStartTime(startTime);
+        bunkerOperation.setEndTime(startTime.plusHours(bunkerOperationsConfig.getBunkerOperationDurationInHours())); // Each Bunker Operation lasts 4 hours
+        bunkerOperationRepository.save(bunkerOperation);
+
+        dockOperation.setBunkerOperation(bunkerOperation);
+        dockOperation.setStatus(Status.BO);
+        dockOperationRepository.save(dockOperation);
+    }
+
+
+
+
 
 
     // Helper method to calculate the next available Bunker Operation time

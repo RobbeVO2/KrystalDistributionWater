@@ -4,6 +4,7 @@ import be.kdg.mf.water.config.BunkerOperationsConfig;
 import be.kdg.mf.water.domain.*;
 import be.kdg.mf.water.domain.dto.DockOperationDto;
 import be.kdg.mf.water.domain.dto.ShipDto;
+import be.kdg.mf.water.exceptions.*;
 import be.kdg.mf.water.repositorys.BunkerOperationRepository;
 import be.kdg.mf.water.repositorys.DockOperationRepository;
 import be.kdg.mf.water.repositorys.InspectionOperationRepository;
@@ -39,59 +40,41 @@ public class DockOperationService {
     }
 
     @Transactional
-    public boolean RegisterShipAndPOAndInitializeDockOperation(ShipDto shipDto) throws Exception {
+    public boolean RegisterShipAndPOAndInitializeDockOperation(ShipDto shipDto) {
+
         try {
-            // Check if ship exists
-            Optional<Ship> shipOptional = shipRepository.findShipAndPurchaseOrdersByShipNumber(shipDto.getShipNumber());
-            if (shipOptional.isEmpty()) {
-                log.error("Ship not found with number: {}", shipDto.getShipNumber());
-                throw new Exception("Ship not found with number: " + shipDto.getShipNumber());
-            }
 
-            Ship ship = shipOptional.get();
+        // Retrieve the ship
+        Ship ship = retrieveShip(shipDto.getShipNumber());
 
-            // Check if the ship has the PurchaseOrder with the given PONumber
-            boolean hasPurchaseOrder = ship.getPurchaseOrders().stream()
-                    .anyMatch(po -> po.getPoNr().equals(shipDto.getPoNr()));
+        // Check if the ship has the PurchaseOrder with the given PONumber
+        validatePurchaseOrder(ship, shipDto.getPoNr());
 
-            if (!hasPurchaseOrder) {
-                log.error("Purchase order not found with number: {}", shipDto.getPoNr());
-                throw new Exception("Purchase order not found with number: " + shipDto.getPoNr());
-            }
+        // Initialize DockOperation
+        DockOperation dockOperation = createDockOperation(ship);
 
-            // Create DockOperation and associated operations
-            DockOperation dockOperation = new DockOperation();
-            dockOperation.setShip(ship);
-            dockOperation.setArrivalTime(LocalDateTime.now());
+        // Schedule InspectionOperation
+        InspectionOperation inspectionOperation = createInspectionOperation();
+        dockOperation.setInspectionOperation(inspectionOperation);
+        dockOperation.setStatus(Status.IO);
 
-            log.info("New Dock operation has been created for ship with number: {}", shipDto.getShipNumber());
+        // Initialize BunkerOperation (without full details)
+        BunkerOperation bunkerOperation = new BunkerOperation();
+        bunkerOperationRepository.save(bunkerOperation);
+        dockOperation.setBunkerOperation(bunkerOperation);
 
-            // Step 1: Schedule Inspection Operation
-            InspectionOperation inspectionOperation = new InspectionOperation();
-            inspectionOperation.setStartTime(LocalDateTime.now());
-            inspectionOperation.setEndTime(LocalDateTime.now().plusMinutes(5));  // Since we want the inspection to be done isntantly and its always positive we set the endTime to plus 1 minute of its start time
-            inspectionOperation.setInspectionNumber(generateInspectionNumber());  // Generate inspection number
-            inspectionOperationRepository.save(inspectionOperation);
+        // Save the dock operation
+        dockOperationRepository.save(dockOperation);
+        log.info("Dock operation has been saved successfully for ship: {}", shipDto.getShipNumber());
 
-            log.info("Inspection operation has been scheduled for dock operation");
-            dockOperation.setInspectionOperation(inspectionOperation);
-            dockOperation.setStatus(Status.IO);
+        return true;
 
-
-            BunkerOperation bunkerOperation = new BunkerOperation();
-
-            bunkerOperationRepository.save(bunkerOperation);
-            dockOperation.setBunkerOperation(bunkerOperation);
-
-            // Save the dock operation
-            dockOperationRepository.save(dockOperation);
-            log.info("Dock operation has been saved");
-            return true;
-
-        } catch (Exception e) {
-            log.error("Dock operation initialization failed due to an internal server error", e);
-            return false;
         }
+        catch ( ShipNotFoundException | PurchaseOrderNotFoundException | DockOperationNotFoundException e) {
+            log.error("Error adding purchase order: {}", e.getMessage());
+            throw e;
+        }
+
     }
 
 
@@ -112,7 +95,7 @@ public class DockOperationService {
             log.info("The loading for the Dock operation has been marked as in progress");
         } else {
             log.error("Dock operation is not in the Bunker Operation state");
-            throw new IllegalArgumentException("Dock operation is not in the INSPECTION state");
+            throw new DockOperationNotFoundException("Dock operation is not in the INSPECTION state");
         }
     }
 
@@ -149,6 +132,47 @@ public class DockOperationService {
 
     // Helper methods
 
+    private Ship retrieveShip(String shipNumber) {
+        log.info("Retrieving ship with number: {}", shipNumber);
+        Optional<Ship> shipOptional = shipRepository.findShipAndPurchaseOrdersByShipNumber(shipNumber);
+
+        if (shipOptional.isEmpty()) {
+            log.error("Ship not found with number: {}", shipNumber);
+            throw new ShipNotFoundException("Ship not found with number: " + shipNumber);
+        }
+        return shipOptional.get();
+    }
+
+    private void validatePurchaseOrder(Ship ship, String poNr) {
+        log.info("Checking if the ship contains Purchase Order: {}", poNr);
+        boolean hasPurchaseOrder = ship.getPurchaseOrders().stream()
+                .anyMatch(po -> po.getPoNr().equals(poNr));
+
+        if (!hasPurchaseOrder) {
+            log.error("Purchase order not found with number: {}", poNr);
+            throw new PurchaseOrderNotFoundException("Purchase order not found with number: " + poNr);
+        }
+    }
+
+    private DockOperation createDockOperation(Ship ship) {
+        log.info("Creating dock operation for ship: {}", ship.getShipNumber());
+        DockOperation dockOperation = new DockOperation();
+        dockOperation.setShip(ship);
+        dockOperation.setArrivalTime(LocalDateTime.now());
+        return dockOperation;
+    }
+
+    private InspectionOperation createInspectionOperation() {
+        log.info("Scheduling inspection operation");
+        InspectionOperation inspectionOperation = new InspectionOperation();
+        inspectionOperation.setStartTime(LocalDateTime.now());
+        inspectionOperation.setEndTime(LocalDateTime.now().plusMinutes(5)); // Set endTime after 5 minutes
+        inspectionOperation.setInspectionNumber(generateInspectionNumber());
+        inspectionOperationRepository.save(inspectionOperation);
+        log.info("Inspection operation scheduled");
+        return inspectionOperation;
+    }
+
     public DockOperationDto toDTO(DockOperation dockOperation) {
         DockOperationDto dto = new DockOperationDto();
         dto.setShipNumber(dockOperation.getShip().getShipNumber());
@@ -161,13 +185,10 @@ public class DockOperationService {
     }
 
 
-
     private String generateInspectionNumber() {
         // Generate a unique inspection number (you can customize this logic)
         return "INS-" + LocalDateTime.now().toString().replace(":", "").replace(".", "");
     }
-
-
 
 
 }
