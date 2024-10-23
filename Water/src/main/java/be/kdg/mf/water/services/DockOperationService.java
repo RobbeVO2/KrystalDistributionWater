@@ -48,7 +48,6 @@ public class DockOperationService {
                 throw new Exception("Ship not found with number: " + shipDto.getShipNumber());
             }
 
-
             Ship ship = shipOptional.get();
 
             // Check if the ship has the PurchaseOrder with the given PONumber
@@ -118,7 +117,7 @@ public class DockOperationService {
     }
 
     @Transactional
-    public void CompleteLoading(Long dockOperationId) throws Exception {
+    public DockOperation completeLoading(Long dockOperationId) throws Exception {
 
         Optional<DockOperation> dockOperationOptional = dockOperationRepository.findById(dockOperationId);
         if (dockOperationOptional.isEmpty()) {
@@ -131,15 +130,15 @@ public class DockOperationService {
         if (dockOperation.getStatus() == Status.LOADING) {
             dockOperation.setStatus(Status.FINISHED);  // Mark the operation as finished
             dockOperation.setDepartureTime(LocalDateTime.now());  // Set departure time
-            dockOperationRepository.save(dockOperation);  // Save the updated dock operation
+            var result = dockOperationRepository.save(dockOperation);  // Save the updated dock operation
             log.info("Dock operation has been marked as finished");
+            return result;
         } else {
             log.error("Dock operation is not in the LOADING state");
             throw new Exception("Dock operation is not in the LOADING state");
         }
     }
 
-    @Transactional
     public Optional<DockOperation> getLatestDockOperation(String shipNumber) {
         List<DockOperation> dockOperations = dockOperationRepository.findDockOperationByShip_ShipNumber(shipNumber);
 

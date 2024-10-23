@@ -16,7 +16,7 @@ client_id=waterclient&client_secret=IwBJa1PHbsaUE2PVblCCGLNEIKx9uUVU&username=sc
 
 ### initialize dock operation for first po-1
 
-POST localhost:8080/api/dockOperation/Initialize
+POST localhost:8080/api/dockOperations
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -28,7 +28,7 @@ Authorization: Bearer {{access_token}}
 
 ### initialize dock operation for second po-2
 
-POST localhost:8080/api/dockOperation/Initialize
+POST localhost:8080/api/dockOperations
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

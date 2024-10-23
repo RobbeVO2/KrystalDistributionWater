@@ -12,12 +12,12 @@ client_id=waterclient&client_secret=IwBJa1PHbsaUE2PVblCCGLNEIKx9uUVU&username=bu
 
 
 ### Get All the bunker operations for today
-GET localhost:8080/api/bunkerOperations/today
+GET localhost:8080/api/bunkerOperations
 Authorization: Bearer {{access_token}}
 
 
 ### Set the startTime for the bunkering operation , max amount of bunker operations is 6
-POST localhost:8080/api/bunkerOperation/schedule
+POST localhost:8080/api/bunkerOperations
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -28,7 +28,7 @@ Authorization: Bearer {{access_token}}
 
 
 ### Set the startTime for the bunkering operation , max amount of bunker operations is 6
-POST localhost:8080/api/bunkerOperation/schedule
+POST localhost:8080/api/bunkerOperations
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -38,18 +38,18 @@ Authorization: Bearer {{access_token}}
 }
 
 ### Get All the bunker operations for today
-GET localhost:8080/api/bunkerOperations/today
+GET localhost:8080/api/bunkerOperations
 Authorization: Bearer {{access_token}}
 
 
 ### the bunker operation is completed the loading can start for ship 1
 
-POST localhost:8080/api/dockOperation/6/startLoading
+POST localhost:8080/api/dockOperations/6/startLoading
 Authorization: Bearer {{access_token}}
 
 ### the bunker operation is completed the loading can start for ship 2
 
-POST localhost:8080/api/dockOperation/7/startLoading
+POST localhost:8080/api/dockOperations/7/startLoading
 Authorization: Bearer {{access_token}}
 
 

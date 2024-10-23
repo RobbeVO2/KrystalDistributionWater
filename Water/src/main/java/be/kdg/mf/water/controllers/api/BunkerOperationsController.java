@@ -15,7 +15,7 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/bunkerOperations")
 public class BunkerOperationsController {
 
     private final BunkerOperationService bunkerOperationService;
@@ -26,7 +26,7 @@ public class BunkerOperationsController {
     }
 
 
-    @PostMapping("/bunkerOperation/schedule")
+    @PostMapping()
     @PreAuthorize("hasAuthority('bunkerofficier')")
     public ResponseEntity<String> scheduleBunkerOperation(@RequestBody BunkerOperationDto bunkerOperationDto) {
 
@@ -42,7 +42,7 @@ public class BunkerOperationsController {
     }
 
 
-    @GetMapping("/bunkerOperations/today")
+    @GetMapping
     @PreAuthorize("hasAuthority('bunkerofficier')")
     public ResponseEntity<List<BunkerOperation>> getBunkerOperationsForToday() {
         log.info("successfully received request for bunker operations for today");

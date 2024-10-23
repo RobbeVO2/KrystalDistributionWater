@@ -83,7 +83,7 @@ public class ShipService {
     }
 
     public Optional<Ship> getShipWithDetails(String shipNumber) {
-        return Optional.ofNullable(shipRepository.findShipWithPurchaseOrderAndDockOperation(shipNumber).orElse(null));
+        return shipRepository.findShipWithPurchaseOrderAndDockOperation(shipNumber);
     }
 
     public void addShip(Ship ship) {

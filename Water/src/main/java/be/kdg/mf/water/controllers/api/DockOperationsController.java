@@ -1,7 +1,9 @@
 package be.kdg.mf.water.controllers.api;
 
 
+import be.kdg.mf.water.config.RestTemplateConfig;
 import be.kdg.mf.water.domain.DockOperation;
+import be.kdg.mf.water.domain.dto.CompletedPurchaseOrderDto;
 import be.kdg.mf.water.domain.dto.DockOperationDto;
 import be.kdg.mf.water.domain.dto.ShipDto;
 import be.kdg.mf.water.services.DockOperationService;
@@ -9,28 +11,26 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @Slf4j
 @RestController
-@RequestMapping("/api")
 public class DockOperationsController {
-
     private final DockOperationService dockOperationService;
+    private final RestTemplateConfig restTemplateConfig;
 
-
-    public DockOperationsController(DockOperationService shipAndPOsService) {
+    public DockOperationsController(DockOperationService shipAndPOsService, RestTemplateConfig restTemplateConfig) {
         this.dockOperationService = shipAndPOsService;
+        this.restTemplateConfig = restTemplateConfig;
     }
 
-
     //initialize dock operation by registering ship and purchase order
-    @PostMapping("/dockOperation/Initialize")
+    @PostMapping("/api/dockOperations")
     @PreAuthorize("hasAuthority('scheepskapitein')")
     @Transactional
     public ResponseEntity<Void> registerShipAndPOAndInitializeDockOperation(@RequestBody @Valid ShipDto shipDto) {
@@ -57,7 +57,7 @@ public class DockOperationsController {
         }
     }
 
-    @PostMapping("/dockOperation/{dockOperationId}/startLoading")
+    @PostMapping("/api/dockOperations/{dockOperationId}/startLoading")
     @PreAuthorize("hasAuthority('bunkerofficier')")
     public ResponseEntity<String> startLoading(@PathVariable Long dockOperationId) {
         log.info("Successfully received request to start loading for dock operation with id: {}", dockOperationId);
@@ -72,23 +72,33 @@ public class DockOperationsController {
     }
 
     //complete loading operation
-    @PostMapping("/dockOperation/{dockOperationId}/completeLoading")
+    @PostMapping("/api/dockOperation/{dockOperationId}/completeLoading")
     @PreAuthorize("hasAuthority('bunkerofficier')")
     @Transactional
-    public ResponseEntity<String> completeLoading(@PathVariable Long dockOperationId) {
+    public ResponseEntity<CompletedPurchaseOrderDto> completeLoading(@PathVariable long dockOperationId) {
         log.info("Successfully received request to complete loading for dock operation with id: {}", dockOperationId);
         try {
-            dockOperationService.CompleteLoading(dockOperationId);
+            var dockOperation = dockOperationService.completeLoading(dockOperationId);
+            var pos  = dockOperation.getShip().getPurchaseOrders().stream().toList();
+            var poNr = pos.get(pos.size() - 1).getPoNr();
+            String url = "http://localhost:8090/api/purchaseOrders/" + poNr;
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setAccept(List.of(MediaType.APPLICATION_JSON));
+            HttpEntity<Void> httpEntity = new HttpEntity<>(headers);
+            ResponseEntity<CompletedPurchaseOrderDto> response = restTemplateConfig
+                    .restTemplate()
+                    .exchange(url, HttpMethod.PATCH, httpEntity, CompletedPurchaseOrderDto.class);
             log.info("Loading completed for dock operation with id: {}", dockOperationId);
-            return ResponseEntity.ok("Loading completed, dock operation marked as finished.");
+            return response;
         } catch (Exception e) {
-            log.error("Loading completion failed for dock operation with id: {}", dockOperationId);
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+            log.error("Loading completion failed for dock operation with id: {}. message: {}", dockOperationId, e.getMessage());
+            return ResponseEntity.badRequest().build();
         }
     }
 
     //Retrieve all data of a dock operation
-    @GetMapping("/ship/{shipNumber}/dockOperation/latest")
+    @GetMapping("/api/ship/{shipNumber}/dockOperation/latest")
     @PreAuthorize("hasAuthority('scheepskapitein')")
     public ResponseEntity<DockOperationDto> getLatestDockOperation(@PathVariable String shipNumber) {
         Optional<DockOperation> dockOperation = dockOperationService.getLatestDockOperation(shipNumber);
@@ -101,7 +111,4 @@ public class DockOperationsController {
             return ResponseEntity.notFound().build();
         }
     }
-
-
-
 }
