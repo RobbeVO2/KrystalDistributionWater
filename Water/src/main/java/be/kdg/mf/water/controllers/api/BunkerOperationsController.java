@@ -27,7 +27,7 @@ public class BunkerOperationsController {
 
 
     @PostMapping()
-    @PreAuthorize("hasAuthority('bunkerofficier')")
+    @PreAuthorize("hasAuthority('bunkerofficer')")
     public ResponseEntity<String> scheduleBunkerOperation(@RequestBody BunkerOperationDto bunkerOperationDto) {
 
         log.info("Successfully received request to schedule bunker operation");
@@ -43,7 +43,7 @@ public class BunkerOperationsController {
 
 
     @GetMapping
-    @PreAuthorize("hasAuthority('bunkerofficier')")
+    @PreAuthorize("hasAuthority('bunkerofficer')")
     public ResponseEntity<List<BunkerOperation>> getBunkerOperationsForToday() {
         log.info("successfully received request for bunker operations for today");
         List<BunkerOperation> bunkerOperations = bunkerOperationService.getBunkerOperationsForToday();

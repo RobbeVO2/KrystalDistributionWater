@@ -26,7 +26,7 @@ public class InspectionOperationsController {
     }
 
     @GetMapping("/inspectionOperations/open")
-    @PreAuthorize("hasAuthority('inspecteur')")
+    @PreAuthorize("hasAuthority('inspector')")
     public ResponseEntity<List<InspectionOperation>> getOpenInspectionOperations() {
         log.info("Successfully received request for retrieving open inspection operations");
         List<InspectionOperation> operations = inspectionOperationService.getOpenInspectionOperations();
@@ -50,7 +50,7 @@ public class InspectionOperationsController {
 
     // Endpoint to get completed inspections
     @GetMapping("/inspectionOperations/completed")
-    @PreAuthorize("hasAuthority('inspecteur')")
+    @PreAuthorize("hasAuthority('inspector')")
     public ResponseEntity<List<InspectionOperation>> getCompletedInspectionOperations() {
         log.info("Successfully received request for retrieving completed inspection operations");
         List<InspectionOperation> operations = inspectionOperationService.getCompletedInspectionOperations();

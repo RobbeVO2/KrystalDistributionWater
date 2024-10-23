@@ -31,7 +31,7 @@ public class DockOperationsController {
 
     //initialize dock operation by registering ship and purchase order
     @PostMapping("/api/dockOperations")
-    @PreAuthorize("hasAuthority('scheepskapitein')")
+    @PreAuthorize("hasAuthority('shipcaptain')")
     @Transactional
     public ResponseEntity<Void> registerShipAndPOAndInitializeDockOperation(@RequestBody @Valid ShipDto shipDto) {
         try {
@@ -58,7 +58,7 @@ public class DockOperationsController {
     }
 
     @PostMapping("/api/dockOperations/{dockOperationId}/startLoading")
-    @PreAuthorize("hasAuthority('bunkerofficier')")
+    @PreAuthorize("hasAuthority('bunkerofficer')")
     public ResponseEntity<String> startLoading(@PathVariable Long dockOperationId) {
         log.info("Successfully received request to start loading for dock operation with id: {}", dockOperationId);
         try {
@@ -73,7 +73,7 @@ public class DockOperationsController {
 
     //complete loading operation
     @PostMapping("/api/dockOperation/{dockOperationId}/completeLoading")
-    @PreAuthorize("hasAuthority('bunkerofficier')")
+    @PreAuthorize("hasAuthority('bunkerofficer')")
     @Transactional
     public ResponseEntity<CompletedPurchaseOrderDto> completeLoading(@PathVariable long dockOperationId) {
         log.info("Successfully received request to complete loading for dock operation with id: {}", dockOperationId);
@@ -99,7 +99,7 @@ public class DockOperationsController {
 
     //Retrieve all data of a dock operation
     @GetMapping("/api/ship/{shipNumber}/dockOperation/latest")
-    @PreAuthorize("hasAuthority('scheepskapitein')")
+    @PreAuthorize("hasAuthority('shipcaptain')")
     public ResponseEntity<DockOperationDto> getLatestDockOperation(@PathVariable String shipNumber) {
         Optional<DockOperation> dockOperation = dockOperationService.getLatestDockOperation(shipNumber);
         log.info("Retrieving latest dock operation for ship with number: {}", shipNumber);
