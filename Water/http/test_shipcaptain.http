@@ -5,7 +5,7 @@ Content-Type: application/x-www-form-urlencoded
 
 client_id=waterclient&client_secret=IwBJa1PHbsaUE2PVblCCGLNEIKx9uUVU&username=scheepskapitein&password=scheepskapitein&grant_type=password&scope=openid
 
-//saving the access token
+
 > {%
     client.global.set("access_token", response.body.access_token);
 %}
