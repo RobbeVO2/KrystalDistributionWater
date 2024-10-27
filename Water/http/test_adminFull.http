@@ -1,0 +1,138 @@
+### Get access token with admin user
+
+POST http://localhost:8180/realms/waterside/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id=waterclient&client_secret=IwBJa1PHbsaUE2PVblCCGLNEIKx9uUVU&username=afi&password=afi&grant_type=password&scope=openid
+
+
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+
+
+
+
+### initialize dock operation for first po-1
+
+POST localhost:8080/api/dockOperations
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "shipNumber": "Ship001",
+  "poNr": "PO-1"
+}
+
+
+### initialize dock operation for second po-2
+
+POST localhost:8080/api/dockOperations
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "shipNumber": "Ship002",
+  "poNr": "PO-2"
+}
+
+
+### Get All the bunker operations for today
+GET localhost:8080/api/bunkerOperations
+Authorization: Bearer {{access_token}}
+
+
+### Set the startTime for the bunkering operation , max amount of bunker operations is 6
+POST localhost:8080/api/bunkerOperations
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "shipNumber": "Ship001",
+  "startTime": "2024-10-27T10:00:00"
+}
+
+
+### Set the startTime for the bunkering operation , max amount of bunker operations is 6
+POST localhost:8080/api/bunkerOperations
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "shipNumber": "Ship002",
+  "startTime": "2024-10-27T14:00:00"
+}
+
+### Get All the bunker operations for today
+GET localhost:8080/api/bunkerOperations
+Authorization: Bearer {{access_token}}
+
+
+### Get the ship details like BO , IO , PO
+
+GET localhost:8080/api/ship/Ship001/dockOperation/latest
+Authorization: Bearer {{access_token}}
+
+
+### the bunker operation is completed the loading can start for ship 1
+
+POST localhost:8080/api/dockOperations/6/startLoading
+Authorization: Bearer {{access_token}}
+
+### the bunker operation is completed the loading can start for ship 2
+
+POST localhost:8080/api/dockOperations/7/startLoading
+Authorization: Bearer {{access_token}}
+
+### we're going to touch the api endpoint in Warehouse so that the materials can be deducted from the stock
+
+POST localhost:8090/api/warehouses/transferMaterials
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
+{
+  "poNr": "PO-1",
+  "customerPartyName": "afi hamid",
+  "customerPartyAddress": "Generaal de ceuninckStraat 58",
+  "sellerPartyName": "Seller A",
+  "sellerPartyAddress": "999 Willow St",
+  "shipNumber": "Ship001",
+  "orderLines": [
+    {
+      "materialType": "FE",
+      "quantity": 30000
+    },
+    {
+      "materialType": "GP",
+      "quantity": 25000
+    }
+  ]
+}
+
+
+### complete dock operation and the ship is ready to leave the dock
+
+POST localhost:8080/api/dockOperation/6/completeLoading
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
+### Get the ship details like BO , IO , PO
+
+GET localhost:8080/api/ship/Ship001/dockOperation/latest
+Authorization: Bearer {{access_token}}
+
+
+### Get all open Inspection Operations
+
+GET localhost:8080/api/inspectionOperations/open
+Authorization: Bearer {{access_token}}
+
+
+### Get all completed Inspection Operations
+
+GET localhost:8080/api/inspectionOperations/completed
+Authorization: Bearer {{access_token}}
+

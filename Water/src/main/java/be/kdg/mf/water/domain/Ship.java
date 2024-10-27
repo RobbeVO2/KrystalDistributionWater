@@ -3,6 +3,8 @@ package be.kdg.mf.water.domain;
 import jakarta.persistence.*;
 
 import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -12,12 +14,12 @@ public class Ship {
     private String shipNumber;
 
     @OneToMany(orphanRemoval = true)
-    private Set<PurchaseOrder> purchaseOrders = new HashSet<>();
+    private List<PurchaseOrder> purchaseOrders = new LinkedList<>();
     @OneToMany(orphanRemoval = true)
     private Set<DockOperation> dockOperations;
 
 
-    public Ship(String shipNumber, HashSet<PurchaseOrder> purchaseOrders, HashSet<DockOperation> dockOperations) {
+    public Ship(String shipNumber, LinkedList<PurchaseOrder> purchaseOrders, HashSet<DockOperation> dockOperations) {
         this.shipNumber = shipNumber;
         this.purchaseOrders = purchaseOrders;
         this.dockOperations = dockOperations;
@@ -37,11 +39,11 @@ public class Ship {
         this.shipNumber = shipNumber;
     }
 
-    public Set<PurchaseOrder> getPurchaseOrders() {
+    public List<PurchaseOrder> getPurchaseOrders() {
         return purchaseOrders;
     }
 
-    public void setPurchaseOrders(HashSet<PurchaseOrder> purchaseOrder) {
+    public void setPurchaseOrders(LinkedList<PurchaseOrder> purchaseOrder) {
         this.purchaseOrders = purchaseOrder;
     }
 

@@ -88,7 +88,7 @@ public class DockOperationsController {
             HttpEntity<Void> httpEntity = new HttpEntity<>(headers);
             ResponseEntity<CompletedPurchaseOrderDto> response = restTemplateConfig
                     .restTemplate()
-                    .exchange(url, HttpMethod.PATCH, httpEntity, CompletedPurchaseOrderDto.class);
+                    .exchange(url, HttpMethod.POST, httpEntity, CompletedPurchaseOrderDto.class);
             log.info("Loading completed for dock operation with id: {}", dockOperationId);
             return response;
         } catch (Exception e) {

@@ -13,6 +13,9 @@ public class CompletedPurchaseOrderDto {
     private String poNr;
     private LocalDateTime completionTime;
 
+    public CompletedPurchaseOrderDto() {
+    }
+
     public CompletedPurchaseOrderDto(UUID id, String poNr, LocalDateTime completionTime) {
         this.id = id;
         this.poNr = poNr;

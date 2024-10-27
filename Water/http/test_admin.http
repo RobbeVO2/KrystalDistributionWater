@@ -12,8 +12,6 @@ client_id=waterclient&client_secret=IwBJa1PHbsaUE2PVblCCGLNEIKx9uUVU&username=af
 
 
 
-
-
 ### initialize dock operation for first po-1
 
 POST localhost:8080/api/dockOperations
@@ -26,17 +24,6 @@ Authorization: Bearer {{access_token}}
 }
 
 
-### initialize dock operation for second po-2
-
-POST localhost:8080/api/dockOperations
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "shipNumber": "Ship002",
-  "poNr": "PO-2"
-}
-
 
 ### Get All the bunker operations for today
 GET localhost:8080/api/bunkerOperations
@@ -50,19 +37,10 @@ Authorization: Bearer {{access_token}}
 
 {
   "shipNumber": "Ship001",
-  "startTime": "2024-10-25T10:00:00"
+  "startTime": "2024-10-27T10:00:00"
 }
 
 
-### Set the startTime for the bunkering operation , max amount of bunker operations is 6
-POST localhost:8080/api/bunkerOperations
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "shipNumber": "Ship002",
-  "startTime": "2024-10-25T14:00:00"
-}
 
 ### Get All the bunker operations for today
 GET localhost:8080/api/bunkerOperations
@@ -71,7 +49,7 @@ Authorization: Bearer {{access_token}}
 
 ### Get the ship details like BO , IO , PO
 
-GET localhost:8080/api/ship/Ship002/dockOperation/latest
+GET localhost:8080/api/ship/Ship001/dockOperation/latest
 Authorization: Bearer {{access_token}}
 
 
@@ -80,10 +58,7 @@ Authorization: Bearer {{access_token}}
 POST localhost:8080/api/dockOperations/6/startLoading
 Authorization: Bearer {{access_token}}
 
-### the bunker operation is completed the loading can start for ship 2
 
-POST localhost:8080/api/dockOperations/7/startLoading
-Authorization: Bearer {{access_token}}
 
 ### we're going to touch the api endpoint in Warehouse so that the materials can be deducted from the stock
 
